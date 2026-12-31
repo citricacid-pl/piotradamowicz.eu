@@ -4,9 +4,9 @@ import LanguageSwitch from '../components/header/LanguageSwitch';
 import SectionNav from '../components/header/SectionNav';
 import { useLang, useMessages } from '../i18n';
 import { sectionPath } from '../paths';
+import { Arrival, SkipEntrance } from '../scenes/Arrival';
 import { Building, City, Crane, PhoneTrolley, Ropes, Trolley } from '../scenes/projects/Drawing';
 import Site from '../scenes/projects/Site';
-import RiderSide from '../scenes/RiderSide';
 import { useEntrance } from '../scenes/useEntrance';
 import './ProjectsScene.css';
 
@@ -32,12 +32,7 @@ export const Component = () => {
 
   return (
     <div ref={ref} className={entering ? 'Projects Projects_entering' : 'Projects'} data-entrance={entering || undefined}>
-      {entering && (
-        <div className="Projects-site" aria-hidden="true">
-          <Site />
-          <div className="Projects-land"><div className="Projects-hover"><RiderSide /></div></div>
-        </div>
-      )}
+      {entering && <Arrival landing={[110, 372]} door={[1084, 275]}><Site /></Arrival>}
 
       <div className="Projects-view">
         <div className="Projects-backdrop" aria-hidden="true">
@@ -68,7 +63,7 @@ export const Component = () => {
         </div>
       </div>
 
-      {entering && <button type="button" className="Projects-skip" onClick={skipEntrance}>{t.skipEntrance}</button>}
+      {entering && <SkipEntrance onClick={skipEntrance} />}
     </div>
   );
 };

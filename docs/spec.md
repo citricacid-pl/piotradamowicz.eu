@@ -141,7 +141,7 @@ Every section has its own entrance scene and its own "screen" on which the visit
 
 ### Contact
 
-**Scene:** The hero lands in a shady district. He goes into a den, where he sits down in an armchair and plugs a cable into the back of his head. Then the screens come alive. The main screen shows the data. Inspiration: Matrix, Cyberpunk.
+**Scene:** The hero lands in a shady district. He goes into a den, where he sits down in an armchair and plugs a cable into the back of his head. Then the screens come alive. The main screen shows the data. Inspiration: Matrix, Cyberpunk. The entrance (about 6.7 s) plays after arriving from another page and can be skipped; on a phone only the cable plugs in and the screens turn on.
 
 **Content:** links to LinkedIn and GitHub, each with a QR code. No mail form. The codes are generated during the build.
 
