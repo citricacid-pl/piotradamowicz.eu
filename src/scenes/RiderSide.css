@@ -1,0 +1,15 @@
+.RiderSide .r-scarf,
+.RiderSide .r-flame {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .RiderSide .r-pulse { animation: rider-side-pulse .5s ease-in-out infinite; }
+    .RiderSide .r-scarf { animation: rider-side-scarf .9s ease-in-out infinite; }
+    .RiderSide .r-flame { animation: rider-side-flame .2s linear infinite; }
+}
+
+@keyframes rider-side-pulse { 50% { opacity: .72; } }
+@keyframes rider-side-scarf { 0%, 100% { transform: skewY(-3deg); } 50% { transform: skewY(4deg); } }
+@keyframes rider-side-flame { 50% { transform: scaleX(.7); } }

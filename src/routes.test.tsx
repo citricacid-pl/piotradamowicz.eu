@@ -36,9 +36,14 @@ test('language versions link to each other', async () => {
 });
 
 test('/arti is a plain link', async () => {
-  expect((await render('/en/projects/arti/')).html).toContain('<a href="/arti"');
+  expect((await render('/en/projects/arti/')).html).toMatch(/<a [^>]*href="\/arti"/);
 });
 
 test('unknown entry is not a page', async () => {
   await expect(render('/en/learning/nope/')).rejects.toThrow('Cannot prerender');
+});
+
+test('pages with a scene name the file whose styles they need', async () => {
+  expect((await render('/en/projects/arti/')).styles).toEqual(['src/pages/ProjectsScene.tsx']);
+  expect((await render('/en/')).styles).toEqual([]);
 });

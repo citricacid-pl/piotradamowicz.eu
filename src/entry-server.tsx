@@ -40,7 +40,12 @@ export async function render(path: string) {
     if (!head) {
       throw new Error(`${path} does not render <Head>`);
     }
-    return { html, head: `${headToHtml(head)}\n    ${sheet.getStyleTags()}`, lang: head.lang };
+    return {
+      html,
+      head: `${headToHtml(head)}\n    ${sheet.getStyleTags()}`,
+      lang: head.lang,
+      styles: context.matches.flatMap(({ route }): string[] => route.handle?.styles ?? []),
+    };
   } finally {
     sheet.seal();
   }
