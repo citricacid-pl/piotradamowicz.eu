@@ -8,22 +8,24 @@ import { createRoutes } from '../routes';
 const track: Track = { id: 'a', title: 'A', year: 2026, genre: 'Synthwave', description: '' };
 
 test('a chosen track shows its details', async () => {
-  render(<RouterProvider router={createMemoryRouter(createRoutes(), { initialEntries: ['/en/music/'] })} />);
-  const button = await screen.findByRole('button', { name: /Example track/ });
-  expect(screen.queryByRole('region', { name: 'Example track' })).toBeNull();
+  render(<RouterProvider router={createMemoryRouter(createRoutes(), { initialEntries: ['/en/music/trip-nr-1/'] })} />);
+  const button = await screen.findByRole('button', { name: /^Love/ });
+  expect(screen.queryByRole('region', { name: 'Love' })).toBeNull();
+  expect(document.querySelector('iframe')).toBeNull();
 
   fireEvent.click(button);
   expect(button).toHaveAttribute('aria-expanded', 'true');
-  expect(screen.getByRole('region', { name: 'Example track' })).toBeVisible();
-  expect(screen.queryByText('Choose a track to play it here.')).toBeNull();
+  expect(screen.getByRole('region', { name: 'Love' })).toBeVisible();
+  expect(document.querySelector('iframe')?.src).toContain('02-citric-acid-pl-love');
 
   // Both the button by the player and the track itself close it.
-  fireEvent.click(screen.getByRole('button', { name: 'Go back to the list' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Stop and go back to the list' }));
   expect(button).toHaveAttribute('aria-expanded', 'false');
   expect(button).toHaveFocus();
+  expect(document.querySelector('iframe')).toBeNull();
   fireEvent.click(button);
   fireEvent.click(button);
-  expect(screen.queryByRole('region', { name: 'Example track' })).toBeNull();
+  expect(screen.queryByRole('region', { name: 'Love' })).toBeNull();
 });
 
 test('SoundCloud plays from the address of the track, Bandcamp from its embed code', () => {
@@ -43,14 +45,13 @@ test('SoundCloud plays from the address of the track, Bandcamp from its embed co
 test('an album opens on its own page, with a way back', async () => {
   const router = createMemoryRouter(createRoutes(), { initialEntries: ['/en/music/'] });
   render(<RouterProvider router={router} />);
-  fireEvent.click(await screen.findByRole('link', { name: /Example album/ }));
-  expect(await screen.findByRole('heading', { level: 1, name: 'Example album' })).toBeInTheDocument();
-  expect(router.state.location.pathname).toBe('/en/music/example-album/');
-  expect(screen.getByRole('button', { name: /First example track/ })).toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: /^Example track/ })).toBeNull();
+  fireEvent.click(await screen.findByRole('link', { name: /Trip Nr 1/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'Trip Nr 1' })).toBeInTheDocument();
+  expect(router.state.location.pathname).toBe('/en/music/trip-nr-1/');
+  expect(screen.getAllByRole('button', { name: /1999/ })).toHaveLength(10);
 
   fireEvent.click(screen.getByRole('link', { name: 'All music' }));
-  expect(await screen.findByRole('button', { name: /Example track/ })).toBeInTheDocument();
+  expect(await screen.findByRole('link', { name: /Trip Nr 1/ })).toBeInTheDocument();
 });
 
 test('tracks take the year, genre and cover from their album', () => {

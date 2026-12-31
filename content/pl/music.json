@@ -1,28 +1,62 @@
 [
   {
-    "id": "example-album",
-    "title": "Przykładowy album",
-    "year": 2026,
-    "genre": "Synthwave",
-    "description": "Miejsce na prawdziwy album.",
-    "example": true,
+    "id": "trip-nr-1",
+    "title": "Trip Nr 1",
+    "year": 1999,
+    "genre": "Acid",
+    "cover": "/covers/trip-nr-1.webp",
+    "url": "https://soundcloud.com/piotr-adamowicz/sets/trip-nr-1",
     "tracks": [
       {
-        "id": "first",
-        "title": "Pierwszy przykładowy utwór"
+        "id": "full-of-acid",
+        "title": "Full Of Acid",
+        "url": "https://soundcloud.com/piotr-adamowicz/01-citric-acid-pl-full-of-acid"
       },
       {
-        "id": "second",
-        "title": "Drugi przykładowy utwór"
+        "id": "love",
+        "title": "Love",
+        "url": "https://soundcloud.com/piotr-adamowicz/02-citric-acid-pl-love"
+      },
+      {
+        "id": "kisiel",
+        "title": "Kisiel",
+        "url": "https://soundcloud.com/piotr-adamowicz/03-citric-acid-pl-kisiel"
+      },
+      {
+        "id": "dangerous-thoughts",
+        "title": "Dangerous Thoughts",
+        "url": "https://soundcloud.com/piotr-adamowicz/04-citric-acid-pl-dangerous"
+      },
+      {
+        "id": "citric-acid",
+        "title": "Citric Acid",
+        "url": "https://soundcloud.com/piotr-adamowicz/05-citric-acid-pl-citric-acid"
+      },
+      {
+        "id": "liquid-mind-controller",
+        "title": "Liquid Mind Controller",
+        "url": "https://soundcloud.com/piotr-adamowicz/06-citric-acid-pl-liquid-mind"
+      },
+      {
+        "id": "tweet",
+        "title": "Tweet",
+        "url": "https://soundcloud.com/piotr-adamowicz/07-citric-acid-pl-tweet"
+      },
+      {
+        "id": "irritation",
+        "title": "Irritation",
+        "url": "https://soundcloud.com/piotr-adamowicz/08-citric-acid-pl-irritation"
+      },
+      {
+        "id": "psycho",
+        "title": "Psycho",
+        "url": "https://soundcloud.com/piotr-adamowicz/09-citric-acid-pl-psycho"
+      },
+      {
+        "id": "raindrops",
+        "title": "Raindrops",
+        "url": "https://soundcloud.com/piotr-adamowicz/10-citric-acid-pl-raindrops"
       }
     ]
-  },
-  {
-    "id": "example-track",
-    "title": "Przykładowy utwór",
-    "year": 2026,
-    "genre": "Synthwave",
-    "description": "Miejsce na prawdziwy utwór.",
-    "example": true
   }
 ]

@@ -40,7 +40,7 @@ Vite, React 19, TypeScript, styled-components, React Router, Vitest.
 - Project screenshots: `public/screenshots/*.webp`, 720 × 403, with the path in the `screenshot` field.
 - The graphics in `src/scenes` come from the Claude Design boards. Change a drawing on its board first.
 - A track in `music.json` needs a `url`. SoundCloud plays from it; for Bandcamp add `player`, the `src` of the iframe from "Share / Embed" (small player, 120 px high). The player loads only after a click.
-- An item of `music.json` with `tracks` is an album. It has its own page, and its tracks take the year, genre and cover from it unless they have their own.
+- An item of `music.json` with `tracks` is an album. It has its own page, and its tracks take the year, genre and cover from it unless they have their own. Covers: `public/covers/*.webp`, 240 × 240.
 - `virtual:contact` (`vite-plugins/contact.ts`) gives the links of `content/contact.json` with their QR codes, drawn during the build.
 - Every page renders `<Head>` (title, description, canonical, hreflang).
 - Content: `content/<en|pl>/learning/*.md`, `content/<en|pl>/projects/*.md`, `content/<en|pl>/music.json`, and `content/contact.json` shared by both languages. The same file name (in music the same `id`) links the language versions.
