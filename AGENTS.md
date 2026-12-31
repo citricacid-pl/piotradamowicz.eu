@@ -1,0 +1,45 @@
+# piotradamowicz.eu
+
+Osobista strona Piotra Adamowicza w stylu synthwave. Z Piotrem rozmawiaj po polsku.
+
+## Specyfikacja
+
+Przed pracą nad wyglądem, scenami, treścią lub routingiem przeczytaj [docs/spec.md](docs/spec.md). Fragmenty oznaczone **Decyzja** są ustalone z Piotrem: nie zmieniaj ich bez jego zgody. Gdy Piotr zmieni ustalenie, popraw spec w tej samej zmianie co kod.
+
+Spec opisuje stronę docelową. Kod to na razie wcześniejsza, prostsza wersja, bez scen, HUD, działów, wersji językowych i prerenderingu.
+
+## Grafika scen
+
+Wzór wizualny jest w Claude Design: https://claude.ai/artifact/1TCrSMLRHypP84p3331MnP (prywatny, wymaga konta Piotra; jeśli nie możesz go otworzyć, powiedz o tym, zamiast zgadywać wygląd). Plansze to pliki `project/<nazwa>.dc.html`:
+
+| Część | Plansze |
+| --- | --- |
+| Obecna strona | `Main` |
+| Strona główna | `Scena-1a-Wlot`, `Scena-1b-HUD` |
+| Wejścia do działów | `Scena-2a-Szkola`, `Scena-3a-Klub`, `Scena-4a-Budowa`, `Scena-5a-Dzielnica` |
+| Sceny działów | `Scena-2-Learning`, `Scena-3-Muzyka`, `Scena-4-Projekty`, `Scena-5-Kontakt` |
+| Telefon | `Telefon-HUD`, `Telefon-Learning`, `Telefon-Muzyka`, `Telefon-Projekty`, `Telefon-Kontakt` |
+| Wspólne elementy | `Motocyklista`, `Motocyklista-bok`, `Krajobraz` |
+
+## Stack i komendy
+
+Vite, React 19, TypeScript, styled-components, React Router, Vitest.
+
+- `npm run dev`: serwer deweloperski, http://localhost:3000
+- `npm run typecheck`: sprawdzenie typów (`vite build` ich nie sprawdza)
+- `npm test -- --run`: testy jednorazowo, bez trybu watch
+- `npm run build`: wersja produkcyjna w katalogu `build`
+
+## Wdrożenie
+
+Każdy push do `master`, także merge PR, od razu wdraża stronę na produkcję: [workflow](.github/workflows/main.yml) buduje ją i wysyła `build` przez SFTP (lftp) na OVH. Dlatego pracuj na osobnym branchu, a do `master` wypychaj lub merguj tylko za zgodą Piotra. Workflow nie uruchamia testów ani typecheck, więc zrób to wcześniej lokalnie.
+
+Na tym samym serwerze, w `www/arti`, jest osobna gra Piotra (piotradamowicz.eu/arti), której nie ma w tym repo:
+
+- Nie dodawaj do wysyłki `--delete` ani innego czyszczenia zdalnego katalogu.
+- Build nie może zawierać katalogu ani pliku `arti` (uważaj na `public/arti`).
+- Żadna trasa strony nie może zająć `/arti`. Link do gry to zwykły `<a href="/arti">`, nie `Link` z routera.
+
+## Repo jest publiczne
+
+Nie zapisuj w nim haseł, kluczy, prywatnych danych ani nazw klientów objętych poufnością. Dane do serwera są w GitHub Secrets.
