@@ -1,7 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { DEFAULT_LANG, LANGS, type Lang } from './i18n';
 import Home from './pages/Home';
-import { ErrorPage, RootPage, SectionLayout } from './pages/Root';
+import { ErrorPage, RootPage } from './pages/Root';
 import { SECTION_SLUGS } from './paths';
 
 function langRoutes(lang: Lang): RouteObject {
@@ -21,6 +21,11 @@ function langRoutes(lang: Lang): RouteObject {
         ],
       },
       {
+        path: slugs.music,
+        lazy: () => import('./pages/Music'),
+        handle: { styles: 'src/pages/Music.tsx' },
+      },
+      {
         path: slugs.projects,
         lazy: () => import('./pages/ProjectsScene'),
         handle: { styles: 'src/pages/ProjectsScene.tsx' },
@@ -33,12 +38,6 @@ function langRoutes(lang: Lang): RouteObject {
         path: slugs.contact,
         lazy: () => import('./pages/Contact'),
         handle: { styles: 'src/pages/Contact.tsx' },
-      },
-      {
-        element: <SectionLayout />,
-        children: [
-          { path: slugs.music, lazy: () => import('./pages/Music') },
-        ],
       },
     ],
   };

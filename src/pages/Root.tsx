@@ -13,6 +13,7 @@ import { homePath, sectionFromPath } from '../paths';
 import { arrive, useFlight } from '../scenes/stage/flight';
 import Stage from '../scenes/stage/Stage';
 
+/** Earlier look of the site, left only on the error page. */
 const Layout = ({ children }: { children: ReactNode }) => {
   const t = useMessages();
   const measuredRef = useRef<HTMLElement>(null);
@@ -53,9 +54,6 @@ export const RootPage = () => {
     </>
   );
 };
-
-/** Earlier look of the site, used by the sections until they get their scenes. */
-export const SectionLayout = () => <Layout><Outlet /></Layout>;
 
 export const ErrorPage = () => {
   const error = useRouteError();

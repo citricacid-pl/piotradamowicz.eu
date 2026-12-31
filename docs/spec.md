@@ -127,7 +127,7 @@ Every section has its own entrance scene and its own "screen" on which the visit
 
 ### Music
 
-**Scene:** the hero flies up to a club and goes in. In the background two DJs in futuristic helmets and glowing outfits (inspired by the look of the electronic duo from "Tron: Legacy", but as an original design), a dance floor with dancing people, a disco ball and lasers. The floor is a colourful chessboard that brings 1980s discos to mind.
+**Scene:** the hero flies up to a club and goes in. In the background two DJs in futuristic helmets and glowing outfits (inspired by the look of the electronic duo from "Tron: Legacy", but as an original design), a dance floor with dancing people, a disco ball and lasers. The floor is a colourful chessboard that brings 1980s discos to mind. The entrance (about 6.8 s) plays after arriving from another page and can be skipped: the camera goes back from the dance floor to the hall, where the rider walks up to the jukebox and turns it on. On a phone only the jukebox comes up and turns on.
 
 **Screen:** a jukebox on the left, in the foreground, on which tracks are chosen. The player loads only after a track is chosen, so as not to slow the scene down.
 
