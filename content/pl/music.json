@@ -1,0 +1,10 @@
+[
+  {
+    "id": "example-track",
+    "title": "Przykładowy utwór",
+    "year": 2026,
+    "genre": "Synthwave",
+    "description": "Miejsce na prawdziwy utwór.",
+    "example": true
+  }
+]

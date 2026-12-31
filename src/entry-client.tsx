@@ -1,0 +1,24 @@
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { createBrowserRouter, matchRoutes } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import App from './App';
+import { createRoutes } from './routes';
+
+const routes = createRoutes();
+
+// Hydration needs the code of the current page up front; other pages stay lazy.
+await Promise.all((matchRoutes(routes, window.location) ?? []).map(async ({ route }) => {
+  if (typeof route.lazy === 'function') {
+    Object.assign(route, await route.lazy(), { lazy: undefined });
+  }
+}));
+
+const app = <App><RouterProvider router={createBrowserRouter(routes)} /></App>;
+const root = document.getElementById('root')!;
+
+// The dev server sends an empty page, the build a prerendered one.
+if (root.firstElementChild) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

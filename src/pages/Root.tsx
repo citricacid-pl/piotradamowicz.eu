@@ -1,26 +1,22 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { Outlet } from 'react-router';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { isRouteErrorResponse, Link, Outlet, ScrollRestoration, useRouteError } from 'react-router';
 import PiotrAdamowiczPicture from '../assets/PiotrAdamowiczPicture.jpg';
 import Perspective from '../components/design/Perspective';
 import GlobalStyles from '../components/GlobalStyles';
 import Logo from '../components/header/Logo';
 import Navigation from '../components/header/Navigation';
+import PageSection from '../components/PageSection';
 import Sun from '../components/Sun';
 import WindowWatcher from '../components/utils/WindowWatcher';
-import { COLORS } from '../constants/colors';
+import { useLang, useMessages } from '../i18n';
+import { homePath } from '../paths';
 
-const Root = () => {
-  const measuredRef = useRef<any>(null);
-  const [measuredElement, setMeasuredElement] = useState(null);
+const Layout = ({ children }: { children: ReactNode }) => {
+  const t = useMessages();
+  const measuredRef = useRef<HTMLElement>(null);
+  const [measuredElement, setMeasuredElement] = useState<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!measuredRef?.current) {
-      return;
-    }
-    setTimeout(() => {
-      setMeasuredElement(measuredRef?.current);
-    }, 0);
-  }, [measuredRef, setMeasuredElement]);
+  useEffect(() => setMeasuredElement(measuredRef.current), []);
 
   return (
     <div className="App">
@@ -30,16 +26,32 @@ const Root = () => {
       <header className="App-header" ref={measuredRef}>
         <img src={PiotrAdamowiczPicture} className="App-picture" alt="Piotr Adamowicz" />
         <Logo />
-        <h1 style={{ color: COLORS.primary, textAlign: 'center' }}><small>JavaScript/TypeScript web and mobile
-          developer</small></h1>
+        <p className="App-subtitle">{t.bio}</p>
       </header>
-      <div className="App-content">
-        <Outlet />
-      </div>
+      <main className="App-content">{children}</main>
       <Perspective />
       {measuredElement ? <WindowWatcher element={measuredElement} /> : null}
     </div>
   );
 };
 
-export default Root;
+export const RootPage = () => (
+  <Layout>
+    <Outlet />
+    <ScrollRestoration />
+  </Layout>
+);
+
+export const ErrorPage = () => {
+  const error = useRouteError();
+  const t = useMessages();
+  const lang = useLang();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  return (
+    <Layout>
+      <PageSection title={notFound ? t.notFound : t.error}>
+        <Link to={homePath(lang)}>{t.backHome}</Link>
+      </PageSection>
+    </Layout>
+  );
+};

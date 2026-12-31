@@ -50,11 +50,11 @@ Strona to statyczna aplikacja React bez bazy danych, budowana w GitHub Actions i
 - Treść podstrony wczytuje się w tle podczas animacji przejścia (patrz Przejścia).
 - **Ograniczenie /arti:** na serwerze w `www/arti` stoi gra Arti pod adresem piotradamowicz.eu/arti. Deploy nie może tego katalogu nadpisać ani usunąć (bez opcji cleanup/delete), a routing strony nie może przejąć ścieżki `/arti`.
 
-**Dwujęzyczność:** każda treść (wpisy, opisy projektów i utworów, teksty HUD i interfejsu) istnieje w wersji PL i EN. Propozycja: pliki treści rozdzielone per język (np. `content/pl/`, `content/en/`), a teksty interfejsu w słownikach tłumaczeń. **Decyzja:** wpis bez tłumaczenia pokazuje się w języku, w którym istnieje, z krótką informacją, że tłumaczenia jeszcze nie ma.
+**Dwujęzyczność:** każda treść (wpisy, opisy projektów i utworów, teksty HUD i interfejsu) istnieje w wersji PL i EN. Pliki treści są rozdzielone per język (`content/pl/`, `content/en/`), a teksty interfejsu są w słownikach (`src/i18n.ts`). **Decyzja:** wpis bez tłumaczenia pokazuje się w języku, w którym istnieje, z krótką informacją, że tłumaczenia jeszcze nie ma.
 
 ### Format treści
 
-| Treść | Proponowany format | Dlaczego |
+| Treść | Format | Dlaczego |
 | --- | --- | --- |
 | Wpisy bloga | Markdown z frontmatterem (tytuł, data, tagi) | długi tekst z formatowaniem i grafikami |
 | Lista projektów | frontmatter plików projektów, jak w Learning | pola do filtrowania: kategoria, technologie, zrzut ekranu |
@@ -64,8 +64,9 @@ Strona to statyczna aplikacja React bez bazy danych, budowana w GitHub Actions i
 
 Kombinacja Markdown + JSON jest przyjętym formatem; podział z tabeli można jeszcze doprecyzować. **Decyzja:** treści są wczytywane w buildzie (import przez Vite, `import.meta.glob`), a każdy wpis i opis projektu trafia do osobnego fragmentu pobieranego dopiero po otwarciu. Zmiana treści oznacza zwykły build i wdrożenie całej strony.
 
-### Routing (propozycja)
+### Routing
 
+- Adres `/` pokazuje angielską stronę główną, z adresem kanonicznym `/en/`.
 - Każdy dział ma własny adres w obu językach (np. `/en/projects` i `/pl/projekty`), żeby można było linkować bezpośrednio.
 - **Decyzja:** prerendering każdej trasy do osobnego `index.html`, w obu językach (np. `pl/projekty/index.html`). Build wstawia do pliku treść, tytuł i opis, a React przejmuje stronę po załadowaniu. Nie potrzeba fallbacku SPA, więc `/arti` pozostaje poza routingiem strony.
 - Wejście bezpośrednio na podstronę: od razu pokazać scenę działu.

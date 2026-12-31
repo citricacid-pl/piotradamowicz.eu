@@ -1,0 +1,10 @@
+[
+  {
+    "id": "example-track",
+    "title": "Example track",
+    "year": 2026,
+    "genre": "Synthwave",
+    "description": "Placeholder for a real track.",
+    "example": true
+  }
+]

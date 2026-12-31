@@ -1,4 +1,4 @@
-import { createContext, useState, FC, ReactElement } from 'react';
+import { createContext, useState, FC, ReactNode } from 'react';
 
 export const ScrollWatchContext = createContext({
   scroll: 0,
@@ -8,7 +8,7 @@ export const ScrollWatchContext = createContext({
   setSize: (size: number) => {},
 });
 
-const ScrollWatchContextProvider: FC<{ children: ReactElement }> = ({ children }) => {
+const ScrollWatchContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [scroll, setScroll] = useState(0);
   const [size, setSize] = useState(0);
   // Derived during render, so a scroll step causes one render instead of two.
