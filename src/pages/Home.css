@@ -113,6 +113,7 @@
 }
 
 .Home-item {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -150,6 +151,13 @@
     font-size: 17px;
     font-weight: 700;
     text-decoration: none;
+}
+
+/* The link covers the whole item, with its border. */
+.Home-item a::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
 }
 
 .Home-item a:hover {

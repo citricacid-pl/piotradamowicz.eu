@@ -84,7 +84,7 @@ The home page is an intro that ends with a close-up of the motorcycle's fairing,
 
 - Main menu: Learning (Nauka in Polish), Music, Projects, Contact.
 - Every menu item has a short description of the section and a "more" button, visible at once.
-- "More" starts the transition to the scene of the section.
+- The whole menu item is clickable, not only "more", and starts the transition to the scene of the section.
 - **Decision:** what the HUD shows at the start: a greeting with a short bio and the menu with descriptions. These texts are in the prerendered HTML of the home page, so search engines see them too, whatever happens with the intro.
 - The intro can be skipped and plays on every visit. Changing the language and coming back from a section during the same visit do not repeat it.
 
