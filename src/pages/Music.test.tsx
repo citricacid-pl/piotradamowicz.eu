@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { expect, test } from 'vitest';
-import { playerUrl, serviceName, type Track } from '../content/music';
+import { albumTracks, playerUrl, serviceName, type Track } from '../content/music';
 import { createRoutes } from '../routes';
 
 const track: Track = { id: 'a', title: 'A', year: 2026, genre: 'Synthwave', description: '' };
@@ -38,4 +38,26 @@ test('SoundCloud plays from the address of the track, Bandcamp from its embed co
   expect(playerUrl({ ...track, url: bandcamp })).toBeUndefined();
   expect(playerUrl({ ...track, url: bandcamp, player })).toBe(player);
   expect(serviceName(bandcamp)).toBe('Bandcamp');
+});
+
+test('an album opens on its own page, with a way back', async () => {
+  const router = createMemoryRouter(createRoutes(), { initialEntries: ['/en/music/'] });
+  render(<RouterProvider router={router} />);
+  fireEvent.click(await screen.findByRole('link', { name: /Example album/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'Example album' })).toBeInTheDocument();
+  expect(router.state.location.pathname).toBe('/en/music/example-album/');
+  expect(screen.getByRole('button', { name: /First example track/ })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /^Example track/ })).toBeNull();
+
+  fireEvent.click(screen.getByRole('link', { name: 'All music' }));
+  expect(await screen.findByRole('button', { name: /Example track/ })).toBeInTheDocument();
+});
+
+test('tracks take the year, genre and cover from their album', () => {
+  const [plain, own] = albumTracks({
+    id: 'b', title: 'B', year: 2025, genre: 'Synthwave', cover: '/b.webp',
+    tracks: [{ id: 'one', title: 'One' }, { id: 'two', title: 'Two', genre: 'Techno' }],
+  });
+  expect(plain).toMatchObject({ year: 2025, genre: 'Synthwave', cover: '/b.webp' });
+  expect(own).toMatchObject({ year: 2025, genre: 'Techno' });
 });

@@ -3,6 +3,7 @@ import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'r
 import { ServerStyleSheet } from 'styled-components';
 import App from './App';
 import { learning } from './content/learning';
+import { albumSlugs } from './content/music';
 import { projects } from './content/projects';
 import { HeadCollector, headToHtml, type PageHead } from './head';
 import { LANGS } from './i18n';
@@ -15,6 +16,7 @@ export function getPaths(): string[] {
     homePath(lang),
     ...SECTIONS.map((section) => sectionPath(lang, section)),
     ...learning.slugs.map((slug) => sectionPath(lang, 'learning', slug)),
+    ...albumSlugs.map((slug) => sectionPath(lang, 'music', slug)),
     ...projects.slugs.map((slug) => sectionPath(lang, 'projects', slug)),
   ])];
 }

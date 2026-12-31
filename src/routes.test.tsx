@@ -41,6 +41,8 @@ test('/arti is a plain link', async () => {
 
 test('unknown entry is not a page', async () => {
   await expect(render('/en/learning/nope/')).rejects.toThrow('Cannot prerender');
+  // A single track has no page of its own.
+  await expect(render('/en/music/example-track/')).rejects.toThrow('Cannot prerender');
 });
 
 test('pages with a scene name the file whose styles they need', async () => {

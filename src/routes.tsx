@@ -22,8 +22,12 @@ function langRoutes(lang: Lang): RouteObject {
       },
       {
         path: slugs.music,
-        lazy: () => import('./pages/Music'),
-        handle: { styles: 'src/pages/Music.tsx' },
+        lazy: () => import('./pages/MusicScene'),
+        handle: { styles: 'src/pages/MusicScene.tsx' },
+        children: [
+          { index: true, lazy: () => import('./pages/Music') },
+          { path: ':slug', lazy: () => import('./pages/MusicAlbum') },
+        ],
       },
       {
         path: slugs.projects,

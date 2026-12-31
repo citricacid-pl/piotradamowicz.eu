@@ -59,7 +59,7 @@ The site is a static React application without a database, built in GitHub Actio
 | Blog entries | Markdown with frontmatter (title, date, tags) | long text with formatting and graphics |
 | List of projects | frontmatter of the project files, as in Learning | fields to filter by: category, technologies, screenshot |
 | Project details | Markdown | longer description |
-| Music tracks | JSON | list: title, year, genre, description, cover (optional), player and SoundCloud/Bandcamp link |
+| Music tracks | JSON | list of albums and single tracks: title, year, genre, description, cover (optional), player and SoundCloud/Bandcamp link |
 | Contact | JSON | a few links and QR codes |
 
 The combination of Markdown and JSON is the accepted format; the split in the table can still be refined. **Decision:** content is read during the build (Vite imports, `import.meta.glob`), and every entry and project description goes to a separate chunk, fetched only when opened. Changing content means an ordinary build and deployment of the whole site.
@@ -131,7 +131,7 @@ Every section has its own entrance scene and its own "screen" on which the visit
 
 **Screen:** a jukebox on the left, in the foreground, on which tracks are chosen. The player loads only after a track is chosen, so as not to slow the scene down.
 
-**Content:** a set of Piotr's tracks with links to SoundCloud or Bandcamp. **Decision:** the music plays in an embedded player, with a link to the service next to it. Data of a track: title, year, genre, description and cover; without a cover, a vinyl record icon by default.
+**Content:** a set of Piotr's tracks with links to SoundCloud or Bandcamp. **Decision:** the music plays in an embedded player, with a link to the service next to it. Tracks can be grouped into albums, which open like folders on the jukebox and have their own addresses; single tracks stand next to them. Data of a track or an album: title, year, genre, description and cover; without a cover, a vinyl record icon by default.
 
 ### Projects
 
