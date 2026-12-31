@@ -1,177 +1,177 @@
-# Spec strony piotradamowicz.eu (wstępny)
+# Specification of piotradamowicz.eu (preliminary)
 
 2026-12-31 · Piotr Adamowicz
 
-## Cel i status dokumentu
+## Purpose and status of this document
 
-Strona piotradamowicz.eu to osobista wizytówka w stylu synthwave, prowadzona jak animowana opowieść: bohater na latającym motocyklu przenosi użytkownika między działami. Ustalenia Piotra są oznaczone jako **Decyzja**, a pytania z odpowiedziami zebrane w sekcji Otwarte pytania.
+piotradamowicz.eu is a personal website in a synthwave style, told like an animated story: a hero on a flying motorcycle carries the visitor between the sections. What Piotr has settled is marked **Decision**, and answered questions are collected under Open questions.
 
-Działy strony: Strona główna (HUD), Learning (po polsku Nauka), Muzyka, Projekty, Kontakt.
+Sections of the site: Home (HUD), Learning (Nauka in Polish), Music, Projects, Contact.
 
-## Styl wizualny
+## Visual style
 
-Całość utrzymana jest w estetyce synthwave/retrowave z nawiązaniami do demosceny C64.
+The whole site keeps a synthwave/retrowave look with references to the C64 demoscene.
 
-- **Tło:** przesuwający się krajobraz (siatka perspektywiczna, góry) animowany w CSS oraz słońce w paski.
-- **Logo / napis:** tekst w starym stylu z animowanym wypełnieniem, stylizowany na demo C64. Obecnie font Faster One z chromowanym gradientem.
-- **Paleta (obecna strona):** #120034, #380552, #ED277E, #FDDD88, #DCA000, tekst #fff5e9.
-- **Wzór wizualny:** obecna strona odwzorowana w [projekcie Claude Design](https://claude.ai/artifact/1TCrSMLRHypP84p3331MnP); dalsze zmiany wyglądu rozwijamy na tym canvasie.
-- **Postacie i sceny** (motocyklista, DJ-e) mają być własnymi projektami inspirowanymi wskazanymi motywami, a nie kopiami postaci z filmów czy komiksów, żeby uniknąć problemów z prawami autorskimi. **Decyzja:** technika grafiki to wektor (SVG), dopasowany stylistycznie do obecnej sceny na stronie głównej.
+- **Background:** a moving landscape (perspective grid, mountains) animated in CSS, and a striped sun.
+- **Logo / lettering:** old-style text with an animated fill, styled after C64 demos. Currently the Faster One font with a chrome gradient.
+- **Palette (current site):** #120034, #380552, #ED277E, #FDDD88, #DCA000, text #fff5e9.
+- **Visual reference:** the current site is reproduced in a [Claude Design project](https://claude.ai/artifact/1TCrSMLRHypP84p3331MnP); further changes to the look are developed on that canvas.
+- **Characters and scenes** (the motorcyclist, the DJs) are to be original designs inspired by the motifs named here, not copies of characters from films or comics, to avoid copyright problems. **Decision:** the graphics are vector (SVG), matched in style to the current scene on the home page.
 
-## Architektura techniczna
+## Technical architecture
 
-Strona to statyczna aplikacja React bez bazy danych, budowana w GitHub Actions i wysyłana przez SFTP na hosting OVH.
+The site is a static React application without a database, built in GitHub Actions and sent over SFTP to OVH hosting.
 
-### Stan obecny
+### Current state
 
-| Element | Wartość |
+| Element | Value |
 | --- | --- |
 | Stack | Vite 8.4, React 19.3, TypeScript, styled-components 6 |
-| Repozytorium | citricacid-pl/piotradamowicz.eu; gałąź rozwojowa `development`, produkcyjna `master` |
-| Build | katalog `build` |
-| Wdrożenie | merge gałęzi `release/vdate` do `master` uruchamia workflow, który wysyła `build` przez lftp |
-| Hosting | OVH, plan Starter, katalog `/home/piotrada/www` |
+| Repository | citricacid-pl/piotradamowicz.eu; development branch `development`, production branch `master` |
+| Build | `build` folder |
+| Deployment | merging a `release/vdate` branch into `master` starts a workflow that sends `build` with lftp |
+| Hosting | OVH, Starter plan, folder `/home/piotrada/www` |
 
-### Gałęzie i wydania
+### Branches and releases
 
-**Decyzja:** rozwój odbywa się na `development`, a `master` służy tylko do wydań.
+**Decision:** development happens on `development`, and `master` is only for releases.
 
-- Wszystkie pull requesty trafiają do `development`.
-- Do `master` może wskazywać tylko pull request z gałęzi `release/vdate`, utworzonej bezpośrednio z `development`, bez własnych commitów. Poprawki do wydania też idą najpierw do `development`.
-- `vdate` to data i godzina utworzenia gałęzi, `vRRRR-MM-DD-GG-MM`, np. `release/v2026-12-30-15-09`.
-- Każdy inny merge lub commit do `master` jest zablokowany.
-- Wydanie następuje jak dotychczas: merge do `master` wdraża stronę na produkcję.
-- Cały nowy wygląd i treść są dostępne lokalnie z gałęzi `development`, zanim trafią do wydania.
+- All pull requests go to `development`.
+- Only a pull request from a `release/vdate` branch, made directly from `development` and without commits of its own, may point to `master`. Fixes for a release also go to `development` first.
+- `vdate` is the date and time the branch was made, `vYYYY-MM-DD-HH-MM`, e.g. `release/v2026-12-30-15-09`.
+- Any other merge or commit to `master` is blocked.
+- A release works as before: a merge to `master` deploys the site to production.
+- The whole new look and content are available locally from `development` before they go into a release.
 
-### Wymagania
+### Requirements
 
-- Wynik buildu to wyłącznie pliki statyczne (HTML, JS, CSS, grafiki, pliki treści).
-- Podstrony ładują się jako osobne fragmenty (code splitting, np. `React.lazy`), a ich treści jako osobne pliki, żeby łatwo je edytować bez ruszania kodu.
-- Treść podstrony wczytuje się w tle podczas animacji przejścia (patrz Przejścia).
-- **Ograniczenie /arti:** na serwerze w `www/arti` stoi gra Arti pod adresem piotradamowicz.eu/arti. Deploy nie może tego katalogu nadpisać ani usunąć (bez opcji cleanup/delete), a routing strony nie może przejąć ścieżki `/arti`.
+- The build produces only static files (HTML, JS, CSS, graphics, content files).
+- Subpages load as separate chunks (code splitting, e.g. `React.lazy`), and their content as separate files, so that it is easy to edit without touching the code.
+- The content of a subpage loads in the background during the transition animation (see Transitions).
+- **The /arti constraint:** the server has the Arti game in `www/arti`, at piotradamowicz.eu/arti. A deployment must not overwrite or delete that folder (no cleanup/delete option), and the routing of the site must not take over the `/arti` path.
 
-**Dwujęzyczność:** każda treść (wpisy, opisy projektów i utworów, teksty HUD i interfejsu) istnieje w wersji PL i EN. Pliki treści są rozdzielone per język (`content/pl/`, `content/en/`), a teksty interfejsu są w słownikach (`src/i18n.ts`). **Decyzja:** wpis bez tłumaczenia pokazuje się w języku, w którym istnieje, z krótką informacją, że tłumaczenia jeszcze nie ma.
+**Two languages:** all content (entries, descriptions of projects and tracks, texts of the HUD and the interface) exists in PL and EN. Content files are separate for each language (`content/pl/`, `content/en/`), and interface texts are in dictionaries (`src/i18n.ts`). **Decision:** an entry without a translation is shown in the language it exists in, with a short note that there is no translation yet.
 
-### Format treści
+### Content format
 
-| Treść | Format | Dlaczego |
+| Content | Format | Why |
 | --- | --- | --- |
-| Wpisy bloga | Markdown z frontmatterem (tytuł, data, tagi) | długi tekst z formatowaniem i grafikami |
-| Lista projektów | frontmatter plików projektów, jak w Learning | pola do filtrowania: kategoria, technologie, zrzut ekranu |
-| Szczegóły projektu | Markdown | dłuższy opis |
-| Utwory muzyczne | JSON | lista: tytuł, rok, gatunek, opis, okładka (opcjonalna), player i link SoundCloud/Bandcamp |
-| Kontakt | JSON | kilka linków i kodów QR |
+| Blog entries | Markdown with frontmatter (title, date, tags) | long text with formatting and graphics |
+| List of projects | frontmatter of the project files, as in Learning | fields to filter by: category, technologies, screenshot |
+| Project details | Markdown | longer description |
+| Music tracks | JSON | list: title, year, genre, description, cover (optional), player and SoundCloud/Bandcamp link |
+| Contact | JSON | a few links and QR codes |
 
-Kombinacja Markdown + JSON jest przyjętym formatem; podział z tabeli można jeszcze doprecyzować. **Decyzja:** treści są wczytywane w buildzie (import przez Vite, `import.meta.glob`), a każdy wpis i opis projektu trafia do osobnego fragmentu pobieranego dopiero po otwarciu. Zmiana treści oznacza zwykły build i wdrożenie całej strony.
+The combination of Markdown and JSON is the accepted format; the split in the table can still be refined. **Decision:** content is read during the build (Vite imports, `import.meta.glob`), and every entry and project description goes to a separate chunk, fetched only when opened. Changing content means an ordinary build and deployment of the whole site.
 
 ### Routing
 
-- Adres `/` pokazuje angielską stronę główną, z adresem kanonicznym `/en/`.
-- Każdy dział ma własny adres w obu językach (np. `/en/projects` i `/pl/projekty`), żeby można było linkować bezpośrednio.
-- **Decyzja:** prerendering każdej trasy do osobnego `index.html`, w obu językach (np. `pl/projekty/index.html`). Build wstawia do pliku treść, tytuł i opis, a React przejmuje stronę po załadowaniu. Nie potrzeba fallbacku SPA, więc `/arti` pozostaje poza routingiem strony.
-- Wejście bezpośrednio na podstronę: od razu pokazać scenę działu.
+- The address `/` shows the English home page, with `/en/` as its canonical address.
+- Every section has its own address in both languages (e.g. `/en/projects` and `/pl/projekty`), so that it can be linked directly.
+- **Decision:** every route is prerendered to its own `index.html`, in both languages (e.g. `pl/projekty/index.html`). The build puts the content, title and description into the file, and React takes over the page once loaded. No SPA fallback is needed, so `/arti` stays outside the routing of the site.
+- A visit straight to a subpage shows the scene of the section at once.
 
-## Strona główna i HUD
+## Home page and HUD
 
-Strona główna to intro zakończone zbliżeniem na owiewkę motocykla, na której HUD pełni rolę menu głównego i ekranu treści.
+The home page is an intro that ends with a close-up of the motorcycle's fairing, on which the HUD serves as the main menu and the content screen.
 
-1. Na tle synthwave (krajobraz, słońce, logo) od dolnej krawędzi nadlatuje motocyklista na latającym motorze, inspirowany stylem futurystycznego sędziego z komiksów science fiction.
-2. Motor porusza się płynnie, falując w lewo i prawo.
-3. Kamera zbliża się na owiewkę.
-4. Na owiewce wyświetla się HUD z menu głównym i treściami.
+1. Against the synthwave background (landscape, sun, logo) a motorcyclist on a flying motorcycle, inspired by the style of a futuristic judge from science fiction comics, flies in from the bottom edge.
+2. The motorcycle moves smoothly, swaying left and right.
+3. The camera closes in on the fairing.
+4. The HUD with the main menu and content appears on the fairing.
 
 **HUD:**
 
-- Menu główne: Learning (po polsku Nauka), Muzyka, Projekty, Kontakt.
-- Każda pozycja menu ma krótki opis działu i przycisk „więcej”, widoczne od razu.
-- „Więcej” uruchamia animację przejścia do sceny działu.
-- **Decyzja:** co HUD pokazuje na starcie: powitanie z krótkim bio oraz menu z opisami. Te teksty są w prerenderowanym HTML strony głównej, więc widzą je też wyszukiwarki, niezależnie od intro.
-- intro da się pominąć i odtwarza się przy każdej wizycie. Zmiana języka i powrót z działu w trakcie tej samej wizyty go nie powtarzają.
+- Main menu: Learning (Nauka in Polish), Music, Projects, Contact.
+- Every menu item has a short description of the section and a "more" button, visible at once.
+- "More" starts the transition to the scene of the section.
+- **Decision:** what the HUD shows at the start: a greeting with a short bio and the menu with descriptions. These texts are in the prerendered HTML of the home page, so search engines see them too, whatever happens with the intro.
+- The intro can be skipped and plays on every visit. Changing the language and coming back from a section during the same visit do not repeat it.
 
-## Przejścia między podstronami
+## Transitions between subpages
 
-Każde przejście do działu to ta sama sekwencja odlotu, a dopiero na końcu animacja specyficzna dla działu. Dane podstrony ładują się w trakcie, więc animacja maskuje czas wczytywania.
+Every transition to a section is the same departure sequence, with an animation specific to the section only at the end. The data of the subpage loads meanwhile, so the animation hides the loading time.
 
-1. Kamera odjeżdża od owiewki.
-2. Motor skręca w lewo lub w prawo i odlatuje.
-3. Tło animuje się jak przy przewijaniu w dół.
-4. Równolegle wczytują się kod i treści wybranej podstrony.
-5. Startuje animacja wejścia do działu (szkoła, klub, budowa itd.).
+1. The camera moves away from the fairing.
+2. The motorcycle turns left or right and flies away.
+3. The background moves as if the page were scrolled down.
+4. The code and content of the chosen subpage load in parallel.
+5. The entrance of the section starts (school, club, construction site and so on).
 
-Ta sama logika działa między działami: wybór opcji w menu działu powoduje, że bohater wychodzi z budynku i odlatuje, a potem ładuje się scena kolejnego działu.
+The same logic works between sections: choosing an item in a section's menu makes the hero leave the building and fly away, and then the scene of the next section loads.
 
-- Do Learning i Projektów motor odlatuje w lewo, do Muzyki i Kontaktu w prawo. Z tej samej strony wraca do HUD.
-- Zmiana języka oraz przejście między listą a wpisem w tym samym dziale odbywają się bez lotu.
-- **Decyzja:** gdy dane ładują się dłużej niż animacja, motor leci w pętli lotu. Po załadowaniu 100% nagle przyspiesza i odlatuje, jakby włączył się dopalacz, a potem startuje animacja wejścia do działu.
-- **Decyzja:** powrót do strony głównej: animacja w odwrotnej kolejności, zakończona zbliżeniem na owiewkę z HUD.
-- **Decyzja:** przycisk Wstecz w przeglądarce cofa na stronę główną tą samą odwrotną animacją, a między działami uruchamia zwykłe przejście.
+- To Learning and Projects the motorcycle leaves to the left, to Music and Contact to the right. It comes back to the HUD from the same side.
+- Changing the language and moving between a list and an entry of the same section happen without a flight.
+- **Decision:** when the data takes longer to load than the animation, the motorcycle flies in a loop. At 100% it suddenly speeds up and flies away as if an afterburner went on, and then the entrance of the section starts.
+- **Decision:** the way back to the home page is the animation in reverse, ending with the close-up of the fairing with the HUD.
+- **Decision:** the browser's Back button returns to the home page with the same reversed animation, and between sections it starts an ordinary transition.
 
-## Działy
+## Sections
 
-Każdy dział ma własną scenę wejścia i własny „ekran”, na którym użytkownik przegląda treści.
+Every section has its own entrance scene and its own "screen" on which the visitor browses the content.
 
-| Dział | Scena | Ekran z treścią | Treść | Stan opisu |
+| Section | Scene | Content screen | Content | Description |
 | --- | --- | --- | --- | --- |
-| Learning | szkoła, bohater siada w ławce | analogowy tablet | wpisy bloga | opisany |
-| Muzyka | klub z DJ-ami, parkiet, lasery | szafa grająca (jukebox) na pierwszym planie | utwory Piotra | opisany |
-| Projekty | plac budowy | ekran na dźwigu | katalog projektów z filtrami | opisany |
-| Kontakt | szemrana dzielnica, fotel i przewód podłączany do głowy | główny ekran wśród wielu monitorów | linki LinkedIn, GitHub z kodami QR | opisany |
+| Learning | school, the hero sits down at a desk | analogue tablet | blog entries | done |
+| Music | club with DJs, dance floor, lasers | jukebox in the foreground | Piotr's tracks | done |
+| Projects | construction site | screen on a crane | catalogue of projects with filters | done |
+| Contact | shady district, an armchair and a cable plugged into the head | main screen among many monitors | LinkedIn and GitHub links with QR codes | done |
 
 ### Learning
 
-**Scena:** motocykl ląduje przy szkole, bohater wchodzi do środka, siada w ławce i wyciąga tablet o analogowym wyglądzie: gałki, antena, migający ekran.
+**Scene:** the motorcycle lands by a school, the hero goes inside, sits down at a desk and takes out a tablet with an analogue look: knobs, an antenna, a flickering screen.
 
-**Ekran:** monochromatyczny, w odcieniach zieleni, grafiki z rastrem. Pokazuje listę wpisów; otwarcie wpisu wczytuje szczegóły na ten sam ekran. Na ekranie jest menu działów; wybór opcji powoduje wyjście bohatera z budynku i odlot.
+**Screen:** monochrome, in shades of green, with halftone graphics. It shows the list of entries; opening an entry loads its details on the same screen. The screen has the menu of sections; choosing an item makes the hero leave the building and fly away.
 
-**Treść:** wpisy o technologiach, których Piotr się uczy. **Decyzja:** nazwa działu to Learning, a w polskiej wersji Nauka (adres `/pl/nauka/`); wpisy nie mają komentarzy. Kategorie/tagi będą ustalane płynnie, gdy powstaną treści: wpis podaje je we frontmatterze, a lista kategorii tworzy się z nich w buildzie.
+**Content:** entries about the technologies Piotr is learning. **Decision:** the section is called Learning, and Nauka in the Polish version (address `/pl/nauka/`); entries have no comments. Categories/tags will be settled as the content appears: an entry gives them in its frontmatter, and the list of categories is made from them during the build.
 
-### Muzyka
+### Music
 
-**Scena:** bohater podlatuje pod klub i wchodzi. W tle dwóch DJ-ów w futurystycznych kaskach i świecących strojach (inspiracja estetyką elektronicznego duetu z filmu „Tron: Legacy”, ale w własnym projekcie), parkiet z tańczącymi ludźmi, kula dyskotekowa i lasery. Podłoga jako kolorowa szachownica kojarząca się z dyskotekami z lat 80.
+**Scene:** the hero flies up to a club and goes in. In the background two DJs in futuristic helmets and glowing outfits (inspired by the look of the electronic duo from "Tron: Legacy", but as an original design), a dance floor with dancing people, a disco ball and lasers. The floor is a colourful chessboard that brings 1980s discos to mind.
 
-**Ekran:** szafa grająca (jukebox) po lewej stronie, na pierwszym planie; na niej wybiera się utwory. Player ładuje się dopiero po wybraniu utworu, żeby nie spowalniać sceny.
+**Screen:** a jukebox on the left, in the foreground, on which tracks are chosen. The player loads only after a track is chosen, so as not to slow the scene down.
 
-**Treść:** zestaw utworów Piotra z linkami do SoundCloud lub Bandcamp. **Decyzja:** muzykę odtwarza osadzony player, a obok jest link do serwisu. Dane na utwór: tytuł, rok, gatunek, opis i okładka; gdy okładki brak, domyślnie ikona płyty winylowej.
+**Content:** a set of Piotr's tracks with links to SoundCloud or Bandcamp. **Decision:** the music plays in an embedded player, with a link to the service next to it. Data of a track: title, year, genre, description and cover; without a cover, a vinyl record icon by default.
 
-### Projekty
+### Projects
 
-**Scena:** plac budowy, treści na ekranie zamontowanym na dźwigu. Bohater ląduje na platformie i wsiada do kabiny dźwigu. Za pomocą drążków uruchamia dźwig, a wózek z ekranem wjeżdża po ramieniu z prawej strony, spoza kadru. Ekran lekko się kołysze, zatrzymuje, włącza się i wyświetla treści. W tle widać miasto w stylu Blade Runner z migającymi afiszami. Animację wejścia (ok. 7,5 s) widać po przylocie z innej strony i można ją pominąć; na telefonie podjeżdża tylko panel z treścią.
+**Scene:** a construction site, with the content on a screen mounted on a crane. The hero lands on a platform and gets into the cabin of the crane. With the levers he starts the crane, and the trolley with the screen comes along the jib from the right, from outside the frame. The screen sways slightly, stops, turns on and shows the content. In the background there is a Blade Runner style city with flickering billboards. The entrance (about 7.5 s) plays after arriving from another page and can be skipped; on a phone only the panel with the content slides in.
 
-**Treść:** katalog jak w sklepie. Filtry: open source, gry, strony, produkty dla klientów. Karta projektu: zrzut ekranu, tytuł, krótki opis, przycisk „detale”. Szczegóły: dłuższy opis, użyte technologie, linki. **Decyzja:** kategorie działają jak w Learning: projekt podaje jedną lub kilka we frontmatterze, a lista filtrów tworzy się z nich w buildzie. Gra Arti trafia do katalogu z linkiem do `/arti`. W katalogu jest też ta strona, z informacją, że najlepszy efekt daje na większym ekranie. Projekty klientów objęte poufnością są na razie pokazywane bez nazwy klienta i zrzutów ekranu, z samą branżą i technologiami.
+**Content:** a catalogue like in a shop. Filters: open source, games, websites, products for clients. Project card: screenshot, title, short description, "details" button. Details: longer description, technologies used, links. **Decision:** categories work as in Learning: a project gives one or more in its frontmatter, and the list of filters is made from them during the build. The Arti game goes into the catalogue with a link to `/arti`. This website is in the catalogue too, with a note that it looks best on a larger screen. Client projects under confidentiality are for now shown without the client's name and screenshots, with only the industry and technologies.
 
-### Kontakt
+### Contact
 
-**Scena:** Bohater ląduje w szemranej dzielnicy. Wchodzi do przybytku gdzie siada w fotelu i podłącza przewód do tyłu głowy. Wtedy ekrany ożywają. Na głównym ekranie wyświetlamy dane. Inspiracja: Matrix, Cyberpunk.
+**Scene:** The hero lands in a shady district. He goes into a den, where he sits down in an armchair and plugs a cable into the back of his head. Then the screens come alive. The main screen shows the data. Inspiration: Matrix, Cyberpunk.
 
-**Treść:** linki do LinkedIn i GitHub, każdy z kodem QR. Bez formularza mail. Kody generowane przy buildzie.
+**Content:** links to LinkedIn and GitHub, each with a QR code. No mail form. The codes are generated during the build.
 
-## Wymagania niefunkcjonalne
+## Non-functional requirements
 
-Strona składa się z ciężkich animacji, dlatego obowiązują ją poniższe wymagania, zaakceptowane przez Piotra.
+The site is made of heavy animations, so the requirements below, accepted by Piotr, apply to it.
 
-- **Wydajność:** animacje na `transform` i `opacity`, płynne 60 fps na typowym laptopie; grafiki w WebP/AVIF lub SVG; sceny działów ładowane dopiero przy przejściu.
-- **Mobile:** działa na telefonie w pionie. **Decyzja:** sceny i przejścia między nimi są na telefonie uproszczone; najważniejsze, żeby było widać treść.
-- **Dostępność:** szanowanie `prefers-reduced-motion` (skrócone lub wyłączone animacje), menu HUD obsługiwane klawiaturą, treści czytelne dla czytników ekranu mimo stylizacji.
-- **SEO i linkowanie:** każdy dział i wpis ma własny adres, tytuł i opis; treść dostępna dla wyszukiwarek mimo animowanej oprawy.
-- **Język:** strona dwujęzyczna, polski (PL) i angielski (EN). Przełącznik języka dostępny na HUD i w scenach działów; każda wersja ma własne adresy (np. /pl/projekty, /en/projects) i znaczniki hreflang. **Decyzja:** domyślny język to angielski.
-- **Dźwięk:** **Decyzja:** sceny są bez dźwięku. W przyszłości Piotr stworzy utwór do strony głównej, ale na razie nic w tym kierunku nie implementujemy.
+- **Performance:** animations on `transform` and `opacity`, a smooth 60 fps on a typical laptop; graphics in WebP/AVIF or SVG; section scenes loaded only on the transition.
+- **Mobile:** works on a phone held upright. **Decision:** scenes and the transitions between them are simplified on a phone; what matters most is that the content is visible.
+- **Accessibility:** respect for `prefers-reduced-motion` (animations shortened or off), a HUD menu that works from the keyboard, content readable by screen readers despite the styling.
+- **SEO and linking:** every section and entry has its own address, title and description; content available to search engines despite the animated setting.
+- **Language:** a bilingual site, Polish (PL) and English (EN). The language switch is available on the HUD and in the section scenes; each version has its own addresses (e.g. /pl/projekty, /en/projects) and hreflang tags. **Decision:** the default language is English.
+- **Sound:** **Decision:** the scenes have no sound. In the future Piotr will make a track for the home page, but for now nothing is implemented towards that.
 
-## Otwarte pytania
+## Open questions
 
-Wszystkie pytania z pierwszej wersji mają odpowiedź; nowe można dopisywać na końcu listy.
+All questions from the first version are answered; new ones can be added at the end of the list.
 
-- [x] Format treści: Markdown, JSON czy kombinacja. Odpowiedź: kombinacja.
-- [x] Routing: prerendering tras czy fallback SPA w `.htaccess` z wyłączeniem `/arti`. Odpowiedź: prerendering.
-- [x] Technika grafiki i animacji postaci (pixel art, SVG, sprite’y, 3D). Odpowiedź: grafika wektorowa (SVG).
-- [x] Temat i nazwa działu Blog/Learning. Odpowiedź: Learning, po polsku Nauka, wpisy o technologiach, których się uczę.
-- [x] Animacja wejścia do działu Projekty (budowa, dźwig). Odpowiedź: opisana w sekcji Projekty.
-- [x] Scena i animacja działu Kontakt. Odpowiedź: opisana w sekcji Kontakt.
-- [x] Zawartość HUD na starcie. Odpowiedź: powitanie z krótkim bio i menu z opisami.
-- [x] Pomijanie intro i wejście bezpośrednio na podstronę. Odpowiedź: intro da się pominąć, a wejście z linku od razu pokazuje scenę działu.
-- [x] Przycisk Wstecz w przeglądarce. Odpowiedź: na stronę główną odwrotna animacja, między działami zwykłe przejście.
-- [x] Muzyka: osadzony odtwarzacz czy same linki. Odpowiedź: osadzony player i link.
-- [x] Kontakt: czy dodać e-mail lub formularz. Odpowiedź: bez formularza, tylko linki z kodami QR.
-- [x] Czy gra Arti pojawia się w Projektach. Odpowiedź: tak.
-- [x] Zachowanie przy brakującym tłumaczeniu wpisu. Odpowiedź: wersja w dostępnym języku z informacją o braku tłumaczenia.
-- [x] Wersja mobilna: pełne czy uproszczone sceny. Odpowiedź: uproszczone sceny i przejścia.
-- [x] Domyślny język i dźwięk w scenach. Odpowiedź: angielski, bez dźwięku.
+- [x] Content format: Markdown, JSON or a combination. Answer: a combination.
+- [x] Routing: prerendering of routes or an SPA fallback in `.htaccess` with `/arti` excluded. Answer: prerendering.
+- [x] Technique of the graphics and character animation (pixel art, SVG, sprites, 3D). Answer: vector graphics (SVG).
+- [x] Topic and name of the Blog/Learning section. Answer: Learning, Nauka in Polish, entries about the technologies I am learning.
+- [x] Entrance animation of the Projects section (construction site, crane). Answer: described under Projects.
+- [x] Scene and animation of the Contact section. Answer: described under Contact.
+- [x] Content of the HUD at the start. Answer: a greeting with a short bio and the menu with descriptions.
+- [x] Skipping the intro and visiting a subpage directly. Answer: the intro can be skipped, and a visit from a link shows the scene of the section at once.
+- [x] The browser's Back button. Answer: the reversed animation to the home page, an ordinary transition between sections.
+- [x] Music: an embedded player or only links. Answer: an embedded player and a link.
+- [x] Contact: whether to add an e-mail address or a form. Answer: no form, only links with QR codes.
+- [x] Whether the Arti game appears in Projects. Answer: yes.
+- [x] What happens when an entry has no translation. Answer: the version in the available language with a note about the missing translation.
+- [x] Mobile version: full or simplified scenes. Answer: simplified scenes and transitions.
+- [x] Default language and sound in the scenes. Answer: English, no sound.
