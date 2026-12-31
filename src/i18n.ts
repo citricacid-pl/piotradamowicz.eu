@@ -54,7 +54,7 @@ const pl: typeof en = {
   backHome: 'Przejdź na stronę główną',
   sections: {
     home: { name: 'Start', desc: 'Osobista strona Piotra Adamowicza, programisty JavaScript i TypeScript. Aplikacje webowe i mobilne.' },
-    learning: { name: 'Learning', desc: 'Wpisy o technologiach, których się uczę' },
+    learning: { name: 'Nauka', desc: 'Wpisy o technologiach, których się uczę' },
     music: { name: 'Muzyka', desc: 'Moje utwory' },
     projects: { name: 'Projekty', desc: 'Open source, gry, strony, praca dla klientów' },
     contact: { name: 'Kontakt', desc: 'LinkedIn i GitHub' },

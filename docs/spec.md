@@ -6,7 +6,7 @@
 
 Strona piotradamowicz.eu to osobista wizytówka w stylu synthwave, prowadzona jak animowana opowieść: bohater na latającym motocyklu przenosi użytkownika między działami. Ustalenia Piotra są oznaczone jako **Decyzja**, a pytania z odpowiedziami zebrane w sekcji Otwarte pytania.
 
-Działy strony: Strona główna (HUD), Learning, Muzyka, Projekty, Kontakt.
+Działy strony: Strona główna (HUD), Learning (po polsku Nauka), Muzyka, Projekty, Kontakt.
 
 ## Styl wizualny
 
@@ -82,7 +82,7 @@ Strona główna to intro zakończone zbliżeniem na owiewkę motocykla, na któr
 
 **HUD:**
 
-- Menu główne: Learning, Muzyka, Projekty, Kontakt.
+- Menu główne: Learning (po polsku Nauka), Muzyka, Projekty, Kontakt.
 - Każda pozycja menu ma krótki opis działu i przycisk „więcej”, widoczne od razu.
 - „Więcej” uruchamia animację przejścia do sceny działu.
 - **Decyzja:** co HUD pokazuje na starcie: powitanie z krótkim bio oraz menu z opisami. Te teksty są w prerenderowanym HTML strony głównej, więc widzą je też wyszukiwarki, niezależnie od intro.
@@ -121,7 +121,7 @@ Każdy dział ma własną scenę wejścia i własny „ekran”, na którym uży
 
 **Ekran:** monochromatyczny, w odcieniach zieleni, grafiki z rastrem. Pokazuje listę wpisów; otwarcie wpisu wczytuje szczegóły na ten sam ekran. Na ekranie jest menu działów; wybór opcji powoduje wyjście bohatera z budynku i odlot.
 
-**Treść:** wpisy o technologiach, których Piotr się uczy. **Decyzja:** nazwa działu to Learning, wpisy nie mają komentarzy. Kategorie/tagi będą ustalane płynnie, gdy powstaną treści: wpis podaje je we frontmatterze, a lista kategorii tworzy się z nich w buildzie.
+**Treść:** wpisy o technologiach, których Piotr się uczy. **Decyzja:** nazwa działu to Learning, a w polskiej wersji Nauka (adres `/pl/nauka/`); wpisy nie mają komentarzy. Kategorie/tagi będą ustalane płynnie, gdy powstaną treści: wpis podaje je we frontmatterze, a lista kategorii tworzy się z nich w buildzie.
 
 ### Muzyka
 
@@ -161,7 +161,7 @@ Wszystkie pytania z pierwszej wersji mają odpowiedź; nowe można dopisywać na
 - [x] Format treści: Markdown, JSON czy kombinacja. Odpowiedź: kombinacja.
 - [x] Routing: prerendering tras czy fallback SPA w `.htaccess` z wyłączeniem `/arti`. Odpowiedź: prerendering.
 - [x] Technika grafiki i animacji postaci (pixel art, SVG, sprite’y, 3D). Odpowiedź: grafika wektorowa (SVG).
-- [x] Temat i nazwa działu Blog/Learning. Odpowiedź: Learning, wpisy o technologiach, których się uczę.
+- [x] Temat i nazwa działu Blog/Learning. Odpowiedź: Learning, po polsku Nauka, wpisy o technologiach, których się uczę.
 - [x] Animacja wejścia do działu Projekty (budowa, dźwig). Odpowiedź: opisana w sekcji Projekty.
 - [x] Scena i animacja działu Kontakt. Odpowiedź: opisana w sekcji Kontakt.
 - [x] Zawartość HUD na starcie. Odpowiedź: powitanie z krótkim bio i menu z opisami.

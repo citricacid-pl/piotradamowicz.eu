@@ -28,6 +28,7 @@ test('home page has the greeting and the menu', async () => {
 
 test('language versions link to each other', async () => {
   expect(translatePath('/en/projects/arti/', 'pl')).toBe('/pl/projekty/arti/');
+  expect(translatePath('/en/learning/', 'pl')).toBe('/pl/nauka/');
   expect(translatePath('/', 'pl')).toBe('/pl/');
   const { head } = await render('/pl/projekty/');
   expect(head).toContain('hreflang="en" href="https://piotradamowicz.eu/en/projects/"');

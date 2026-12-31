@@ -7,7 +7,7 @@ export type Section = (typeof SECTIONS)[number];
 
 export const SECTION_SLUGS: Record<Lang, Record<Section, string>> = {
   en: { learning: 'learning', music: 'music', projects: 'projects', contact: 'contact' },
-  pl: { learning: 'learning', music: 'muzyka', projects: 'projekty', contact: 'kontakt' },
+  pl: { learning: 'nauka', music: 'muzyka', projects: 'projekty', contact: 'kontakt' },
 };
 
 // Paths end with a slash: each page is a folder with index.html, and the server redirects to that form.
