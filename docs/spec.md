@@ -27,10 +27,21 @@ Strona to statyczna aplikacja React bez bazy danych, budowana w GitHub Actions i
 | Element | Wartość |
 | --- | --- |
 | Stack | Vite 8.4, React 19.3, TypeScript, styled-components 6 |
-| Repozytorium | citricacid-pl/piotradamowicz.eu, gałąź master |
+| Repozytorium | citricacid-pl/piotradamowicz.eu; gałąź rozwojowa `development`, produkcyjna `master` |
 | Build | katalog `build` |
-| Wdrożenie | merge do master uruchamia workflow, który wysyła `build` przez lftp |
+| Wdrożenie | merge gałęzi `release/vdate` do `master` uruchamia workflow, który wysyła `build` przez lftp |
 | Hosting | OVH, plan Starter, katalog `/home/piotrada/www` |
+
+### Gałęzie i wydania
+
+**Decyzja:** rozwój odbywa się na `development`, a `master` służy tylko do wydań.
+
+- Wszystkie pull requesty trafiają do `development`.
+- Do `master` może wskazywać tylko pull request z gałęzi `release/vdate`, utworzonej bezpośrednio z `development`, bez własnych commitów. Poprawki do wydania też idą najpierw do `development`.
+- `vdate` to data i godzina utworzenia gałęzi, `vRRRR-MM-DD-GG-MM`, np. `release/v2026-12-30-15-09`.
+- Każdy inny merge lub commit do `master` jest zablokowany.
+- Wydanie następuje jak dotychczas: merge do `master` wdraża stronę na produkcję.
+- Cały nowy wygląd i treść są dostępne lokalnie z gałęzi `development`, zanim trafią do wydania.
 
 ### Wymagania
 
