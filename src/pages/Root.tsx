@@ -10,6 +10,7 @@ import Sun from '../components/Sun';
 import WindowWatcher from '../components/utils/WindowWatcher';
 import { useLang, useMessages } from '../i18n';
 import { homePath } from '../paths';
+import { useVisitStart } from '../scenes/home/visit';
 
 const Layout = ({ children }: { children: ReactNode }) => {
   const t = useMessages();
@@ -35,12 +36,18 @@ const Layout = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const RootPage = () => (
-  <Layout>
-    <Outlet />
-    <ScrollRestoration />
-  </Layout>
-);
+export const RootPage = () => {
+  useVisitStart();
+  return (
+    <>
+      <Outlet />
+      <ScrollRestoration />
+    </>
+  );
+};
+
+/** Earlier look of the site, used by the sections until they get their scenes. */
+export const SectionLayout = () => <Layout><Outlet /></Layout>;
 
 export const ErrorPage = () => {
   const error = useRouteError();

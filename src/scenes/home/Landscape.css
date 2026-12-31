@@ -1,0 +1,65 @@
+/* --k is the length of one unit of the 1440 by 900 drawing; the scene sets it. */
+.Landscape {
+    position: relative;
+    width: calc(1440 * var(--k));
+    height: calc(900 * var(--k));
+    background: linear-gradient(180deg, #120034 0, #380552 16.67%, #ED277E 55.56%, #120034 58%);
+}
+
+.Landscape-view {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.Landscape-ground {
+    position: absolute;
+    top: calc(520 * var(--k));
+    left: 0;
+    width: 100%;
+    height: calc(380 * var(--k));
+    overflow: hidden;
+}
+
+/* Wider than the ground, so that leaning does not uncover its sides. */
+.Landscape-radial {
+    position: absolute;
+    top: 0;
+    left: calc(-280 * var(--k));
+    width: calc(2000 * var(--k));
+    height: 100%;
+    transform-origin: 50% 0;
+}
+
+.Landscape-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: max(1px, calc(2 * var(--k)));
+    background: #ED277E;
+    transform: translateY(calc(var(--from) * var(--k)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .Landscape-radial {
+        /* A quarter of a period behind the rider: the ground leans with the turn. */
+        animation: ground-lean 14s ease-in-out calc(var(--hud-at, 0s) - 14s) infinite;
+        will-change: transform;
+    }
+
+    .Landscape-line {
+        animation: ground-line .45s linear infinite;
+        will-change: transform;
+    }
+}
+
+@keyframes ground-lean {
+    0%, 100% { transform: skewX(-35deg); }
+    50% { transform: skewX(35deg); }
+}
+
+@keyframes ground-line {
+    to { transform: translateY(calc(var(--to) * var(--k))); }
+}
