@@ -6,7 +6,7 @@ Osobista strona Piotra Adamowicza w stylu synthwave. Z Piotrem rozmawiaj po pols
 
 Przed pracą nad wyglądem, scenami, treścią lub routingiem przeczytaj [docs/spec.md](docs/spec.md). Fragmenty oznaczone **Decyzja** są ustalone z Piotrem: nie zmieniaj ich bez jego zgody. Gdy Piotr zmieni ustalenie, popraw spec w tej samej zmianie co kod.
 
-Spec opisuje stronę docelową. W kodzie są już trasy PL/EN, prerendering i wczytywanie treści, ale wygląd to nadal wcześniejsza, prostsza wersja: bez scen, HUD i animacji przejść, a działy to zwykłe listy.
+Spec opisuje stronę docelową. W kodzie są już trasy PL/EN, prerendering i wczytywanie treści, a strona główna ma docelową scenę z intro i HUD. Działy to nadal zwykłe listy we wcześniejszym wyglądzie (`SectionLayout`), a animacji przejść jeszcze nie ma.
 
 ## Grafika scen
 
@@ -34,6 +34,8 @@ Vite, React 19, TypeScript, styled-components, React Router, Vitest.
 
 - Adresy działów są w `src/paths.ts`, trasy w `src/routes.tsx`. Nowy rodzaj podstrony dopisz też do `getPaths()` w `src/entry-server.tsx`, inaczej nie powstanie jej plik HTML.
 - Komponenty renderują się też w Node, więc `window` i `document` są dostępne tylko w efektach i obsłudze zdarzeń.
+- Intro strony głównej to oś czasu w CSS (`src/pages/Home.css`), a stan bez animacji to gotowy HUD. „Pomiń” przesuwa zegar animacji, więc po zmianie czasów popraw też `INTRO_END` w `Home.tsx`.
+- Grafika w `src/scenes` pochodzi z plansz Claude Design. Zmiany rysunku rób najpierw na planszy.
 - Każda strona renderuje `<Head>` (tytuł, opis, canonical, hreflang).
 - Treści: `content/<en|pl>/learning/*.md`, `content/<en|pl>/projects/*.md`, `content/<en|pl>/music.json`, wspólny `content/contact.json`. Ta sama nazwa pliku (w muzyce to samo `id`) łączy wersje językowe.
 - `example: true` oznacza treść przykładową, z widoczną etykietą. Przed wydaniem zapytaj Piotra, czy takie treści mogą trafić na produkcję.

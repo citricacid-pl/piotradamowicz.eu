@@ -1,7 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { DEFAULT_LANG, LANGS, type Lang } from './i18n';
 import Home from './pages/Home';
-import { ErrorPage, RootPage } from './pages/Root';
+import { ErrorPage, RootPage, SectionLayout } from './pages/Root';
 import { SECTION_SLUGS } from './paths';
 
 function langRoutes(lang: Lang): RouteObject {
@@ -10,12 +10,17 @@ function langRoutes(lang: Lang): RouteObject {
     path: lang,
     children: [
       { index: true, element: <Home lang={lang} /> },
-      { path: slugs.learning, lazy: () => import('./pages/Learning') },
-      { path: `${slugs.learning}/:slug`, lazy: () => import('./pages/LearningEntry') },
-      { path: slugs.music, lazy: () => import('./pages/Music') },
-      { path: slugs.projects, lazy: () => import('./pages/Projects') },
-      { path: `${slugs.projects}/:slug`, lazy: () => import('./pages/ProjectDetails') },
-      { path: slugs.contact, lazy: () => import('./pages/Contact') },
+      {
+        element: <SectionLayout />,
+        children: [
+          { path: slugs.learning, lazy: () => import('./pages/Learning') },
+          { path: `${slugs.learning}/:slug`, lazy: () => import('./pages/LearningEntry') },
+          { path: slugs.music, lazy: () => import('./pages/Music') },
+          { path: slugs.projects, lazy: () => import('./pages/Projects') },
+          { path: `${slugs.projects}/:slug`, lazy: () => import('./pages/ProjectDetails') },
+          { path: slugs.contact, lazy: () => import('./pages/Contact') },
+        ],
+      },
     ],
   };
 }
@@ -29,7 +34,8 @@ export const createRoutes = (): RouteObject[] => [
     // Shown only by the dev server, while the first page loads; the build has prerendered HTML.
     hydrateFallbackElement: <></>,
     children: [
-      { index: true, element: <Home lang={DEFAULT_LANG} /> },
+      // Nested like /en and /pl, so that changing the language keeps the running scene.
+      { path: '', children: [{ index: true, element: <Home lang={DEFAULT_LANG} /> }] },
       ...LANGS.map(langRoutes),
     ],
   },

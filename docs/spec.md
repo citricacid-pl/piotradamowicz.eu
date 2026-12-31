@@ -86,7 +86,7 @@ Strona główna to intro zakończone zbliżeniem na owiewkę motocykla, na któr
 - Każda pozycja menu ma krótki opis działu i przycisk „więcej”, widoczne od razu.
 - „Więcej” uruchamia animację przejścia do sceny działu.
 - **Decyzja:** co HUD pokazuje na starcie: powitanie z krótkim bio oraz menu z opisami. Te teksty są w prerenderowanym HTML strony głównej, więc widzą je też wyszukiwarki, niezależnie od intro.
-- intro da się pominąć i odtwarza się przy każdej wizycie.
+- intro da się pominąć i odtwarza się przy każdej wizycie. Zmiana języka i powrót z działu w trakcie tej samej wizyty go nie powtarzają.
 
 ## Przejścia między podstronami
 

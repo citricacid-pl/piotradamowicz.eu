@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { IoClose, IoMenu } from 'react-icons/io5';
-import { Link, NavLink, useLocation } from 'react-router';
-import { LANGS, useLang, useMessages } from '../../i18n';
-import { homePath, SECTIONS, sectionPath, translatePath } from '../../paths';
+import { NavLink } from 'react-router';
+import { useLang, useMessages } from '../../i18n';
+import { homePath, SECTIONS, sectionPath } from '../../paths';
+import LanguageSwitch from './LanguageSwitch';
 import './Navigation.css';
 
 const Navigation = () => {
   const [menuOpened, setMenuOpened] = useState(false);
-  const { pathname } = useLocation();
   const lang = useLang();
   const t = useMessages();
   const close = () => setMenuOpened(false);
@@ -27,21 +27,7 @@ const Navigation = () => {
             </li>
           ))}
           <li>
-            <span role="group" aria-label={t.language} className="Navigation-langs">
-              {LANGS.map((target) => (
-                <Link
-                  key={target}
-                  to={translatePath(pathname, target)}
-                  lang={target}
-                  hrefLang={target}
-                  aria-label={target === 'pl' ? 'Polski' : 'English'}
-                  aria-current={target === lang ? 'true' : undefined}
-                  onClick={close}
-                >
-                  {target.toUpperCase()}
-                </Link>
-              ))}
-            </span>
+            <LanguageSwitch className="Navigation-langs" onChange={close} />
           </li>
         </ul>
         <button
