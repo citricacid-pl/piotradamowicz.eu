@@ -9,8 +9,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v2
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build project
         run: npm run build
@@ -26,6 +31,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           remote_folder: '/home/piotrada/www'
           local_folder: './build'
+          # Keep false: the server's www folder also holds the game in /arti, which is not part of this build.
           cleanup: false
           include: '[ "*", "**/*" ]'
           exclude: '["node_modules/**", "_secret.php", ".github/**", ".git/**", "*.env"]'

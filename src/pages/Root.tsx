@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import PiotrAdamowiczPicture from '../assets/PiotrAdamowiczPicture.jpg';
 import Perspective from '../components/design/Perspective';
 import GlobalStyles from '../components/GlobalStyles';

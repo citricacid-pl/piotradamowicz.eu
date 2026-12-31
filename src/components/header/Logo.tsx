@@ -8,9 +8,6 @@ const Logo: FC = () => {
   return (
     <h1 className="Logo" style={{
       opacity: Math.round(percent) / 100,
-      transition: 'opacity',
-      transitionTimingFunction: 'ease-out',
-      transitionDuration: '0.5s',
     }}>
       <div className="Logo-row">
         <div className="Logo-gradient">Piotr</div>

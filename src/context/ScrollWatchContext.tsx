@@ -1,4 +1,4 @@
-import { createContext, useState, FC, ReactElement, useEffect } from 'react';
+import { createContext, useState, FC, ReactElement } from 'react';
 
 export const ScrollWatchContext = createContext({
   scroll: 0,
@@ -11,13 +11,8 @@ export const ScrollWatchContext = createContext({
 const ScrollWatchContextProvider: FC<{ children: ReactElement }> = ({ children }) => {
   const [scroll, setScroll] = useState(0);
   const [size, setSize] = useState(0);
-  const [percent, setPercent] = useState(100);
-
-  useEffect(() => {
-    const current = size - scroll;
-    const percent = size > 0 ? current / size * 100 : 100;
-    setPercent(percent < 0 ? 0 : percent);
-  }, [scroll, size, setPercent]);
+  // Derived during render, so a scroll step causes one render instead of two.
+  const percent = size > 0 ? Math.max(0, (size - scroll) / size * 100) : 100;
 
   const value = {
     scroll,

@@ -18,9 +18,6 @@ const Perspective: FC = () => {
     <div className="Perspective">
       <div className="Perspective-world" style={{
         opacity: Math.round(minPercent) / 100,
-        transition: 'opacity',
-        transitionTimingFunction: 'ease-out',
-        transitionDuration: '0.5s',
       }}>
         <div className="Perspective-item">
           <div className="Perspective-mask"></div>
