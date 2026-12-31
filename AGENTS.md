@@ -30,9 +30,23 @@ Vite, React 19, TypeScript, styled-components, React Router, Vitest.
 - `npm test -- --run`: testy jednorazowo, bez trybu watch
 - `npm run build`: wersja produkcyjna w katalogu `build`
 
-## Wdrożenie
+## Gałęzie i wdrożenie
 
-Każdy push do `master`, także merge PR, od razu wdraża stronę na produkcję: [workflow](.github/workflows/main.yml) buduje ją i wysyła `build` przez SFTP (lftp) na OVH. Dlatego pracuj na osobnym branchu, a do `master` wypychaj lub merguj tylko za zgodą Piotra. Workflow nie uruchamia testów ani typecheck, więc zrób to wcześniej lokalnie.
+- Pracuj na branchu utworzonym z `development` i tam kieruj każdy pull request (`gh pr create --base development`).
+- Na `master` trafia tylko pull request z gałęzi `release/vdate`, utworzonej bezpośrednio z `development`, bez własnych commitów. Inne zmiany blokują ruleset `master` na GitHubie i check `release-guard` ([workflow](.github/workflows/release-guard.yml)).
+- Do `master` merguj tylko przez merge commit. Squash i rebase zrywają wspólną historię z `development`.
+
+Gałąź wydania:
+
+```sh
+git fetch origin
+release="release/v$(date +%Y-%m-%d-%H-%M)"
+git switch --no-track -c "$release" origin/development
+git push -u origin "$release"
+gh pr create --base master
+```
+
+Merge do `master` od razu wdraża stronę na produkcję: [workflow](.github/workflows/main.yml) buduje ją i wysyła `build` przez SFTP (lftp) na OVH. Dlatego wydanie merguj tylko za zgodą Piotra. Workflow nie uruchamia testów ani typecheck, więc zrób to wcześniej lokalnie.
 
 Na tym samym serwerze, w `www/arti`, jest osobna gra Piotra (piotradamowicz.eu/arti), której nie ma w tym repo:
 

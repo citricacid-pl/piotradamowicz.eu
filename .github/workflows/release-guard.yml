@@ -1,0 +1,38 @@
+name: Release guard
+# A pull request to master may only come from release/vYYYY-MM-DD-HH-MM, cut directly from development.
+# The master ruleset requires the "release-guard" check, so keep the job name in sync with it.
+on:
+  pull_request:
+    branches: [ master ]
+    # "edited" covers a pull request whose base is changed to master.
+    types: [ opened, reopened, synchronize, edited ]
+permissions:
+  contents: read
+jobs:
+  release-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Check the source branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::A release must come from this repository, not a fork."
+            exit 1
+          fi
+          if ! [[ "$HEAD_REF" =~ ^release/v[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::Only release/vYYYY-MM-DD-HH-MM branches can be merged to master."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$HEAD_SHA" origin/development; then
+            echo "::error::The release branch has commits that are not on development."
+            exit 1
+          fi
