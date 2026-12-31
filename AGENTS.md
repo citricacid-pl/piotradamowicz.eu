@@ -6,7 +6,7 @@ Osobista strona Piotra Adamowicza w stylu synthwave. Z Piotrem rozmawiaj po pols
 
 Przed pracą nad wyglądem, scenami, treścią lub routingiem przeczytaj [docs/spec.md](docs/spec.md). Fragmenty oznaczone **Decyzja** są ustalone z Piotrem: nie zmieniaj ich bez jego zgody. Gdy Piotr zmieni ustalenie, popraw spec w tej samej zmianie co kod.
 
-Spec opisuje stronę docelową. W kodzie są już trasy PL/EN, prerendering i wczytywanie treści, a strona główna ma docelową scenę z intro i HUD. Działają też loty między stroną główną a działami. Same działy to nadal zwykłe listy we wcześniejszym wyglądzie (`SectionLayout`), bez własnych scen i animacji wejścia.
+Spec opisuje stronę docelową. W kodzie są już trasy PL/EN, prerendering i wczytywanie treści, a strona główna ma docelową scenę z intro i HUD. Działają też loty między stroną główną a działami. Projekty mają docelową scenę z animacją wejścia. Nauka, Muzyka i Kontakt to nadal zwykłe listy we wcześniejszym wyglądzie (`SectionLayout`), bez własnych scen.
 
 ## Grafika scen
 
@@ -36,6 +36,8 @@ Vite, React 19, TypeScript, styled-components, React Router, Vitest.
 - Komponenty renderują się też w Node, więc `window` i `document` są dostępne tylko w efektach i obsłudze zdarzeń.
 - Loty: `flightMiddleware` w `src/scenes/stage/flight.ts` wstrzymuje podmianę strony, aż scena (`Stage`) ją zasłoni, a dane ładują się w tym czasie. Faza trwa tyle, ile jej skończone animacje w `Stage.css` i `Home.css`, więc czasy zmieniaj tylko w CSS.
 - Intro strony głównej to oś czasu w CSS (`Home.css` i `Stage.css`), a stan bez animacji to gotowy HUD. „Pomiń” przesuwa zegar animacji, więc po zmianie czasów popraw też `INTRO_END` w `Home.tsx`.
+- Scena działu to trasa układu z podstronami w środku (wzór: `src/pages/ProjectsScene.tsx`). Animacja wejścia to oś czasu w CSS dodana na stan końcowy; `useEntrance` włącza ją tylko po locie i kończy razem z ostatnią skończoną animacją. Element z `data-entrance` nie wstrzymuje lotów. Trasa sceny ma `handle.styles`, z którego prerendering dołącza jej CSS do HTML; bez tego strona mignie bez stylów.
+- Zrzuty ekranu projektów: `public/screenshots/*.webp`, 720 × 403, ścieżka w polu `screenshot`.
 - Grafika w `src/scenes` pochodzi z plansz Claude Design. Zmiany rysunku rób najpierw na planszy.
 - Każda strona renderuje `<Head>` (tytuł, opis, canonical, hreflang).
 - Treści: `content/<en|pl>/learning/*.md`, `content/<en|pl>/projects/*.md`, `content/<en|pl>/music.json`, wspólny `content/contact.json`. Ta sama nazwa pliku (w muzyce to samo `id`) łączy wersje językowe.

@@ -1,6 +1,5 @@
-import { useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import Notes from '../components/Notes';
-import PageSection from '../components/PageSection';
 import { projects } from '../content/projects';
 import { Head } from '../head';
 import { useLang, useMessages } from '../i18n';
@@ -19,7 +18,7 @@ export const Component = () => {
   const lang = useLang();
   const t = useMessages();
   return (
-    <PageSection title={data.title} lang={projectLang}>
+    <article className="Projects-details">
       <Head
         title={`${data.title} - ${t.siteTitle}`}
         description={data.description}
@@ -27,11 +26,22 @@ export const Component = () => {
         path={sectionPath(lang, 'projects', slug)}
         langs={langs}
       />
-      <Notes lang={projectLang} example={data.example} />
-      <div lang={projectLang} dangerouslySetInnerHTML={{ __html: html }} />
-      {data.technologies && <p>{t.technologies}: {data.technologies.join(', ')}</p>}
-      {/* Plain links: they lead outside the router, also to /arti. */}
-      {data.links?.map(({ label, url }) => <p key={url}><a href={url} lang={projectLang}>{label}</a></p>)}
-    </PageSection>
+      {data.screenshot && (
+        <img src={data.screenshot} alt={`${t.screenshot}: ${data.title}`} width="720" height="403" loading="lazy" />
+      )}
+      <div className="Projects-text">
+        <h1 lang={projectLang}>{data.title}</h1>
+        <Notes lang={projectLang} example={data.example} />
+        <div lang={projectLang} dangerouslySetInnerHTML={{ __html: html }} />
+        {data.technologies && <p>{t.technologies}: {data.technologies.join(', ')}</p>}
+        <p className="Projects-links">
+          {/* Plain links: they lead outside the router, also to /arti. */}
+          {data.links?.map(({ label, url }) => (
+            <a key={url} className="Projects-button" href={url} lang={projectLang}>{label}</a>
+          ))}
+          <Link className="Projects-back" to={sectionPath(lang, 'projects')}>{t.allProjects}</Link>
+        </p>
+      </div>
+    </article>
   );
 };

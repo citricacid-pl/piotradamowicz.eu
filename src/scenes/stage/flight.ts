@@ -57,11 +57,16 @@ const kindOf = (place: Place) => (place === 'home' ? 'home' : 'section');
 
 const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
+/** The entrance of a scene plays on after the flight, so a flight never waits for it. */
+const isEntrance = ({ effect }: Animation) => (
+  effect instanceof KeyframeEffect && Boolean(effect.target?.closest('[data-entrance]'))
+);
+
 /** Resolves when the animations of the current phase end; at once when there are none (reduced motion). */
 async function phaseEnd() {
   await sleep(0); // React renders the new phase first.
   const running = (document.getAnimations?.() ?? [])
-    .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+    .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity && !isEntrance(animation))
     .map((animation) => animation.finished);
   await Promise.race([Promise.allSettled(running), sleep(LONGEST_PHASE)]);
 }

@@ -2,6 +2,7 @@
 title: Arti
 description: A game, playable at piotradamowicz.eu/arti
 categories: [Games]
+screenshot: /screenshots/arti.webp
 links:
   - label: Play Arti
     url: /arti

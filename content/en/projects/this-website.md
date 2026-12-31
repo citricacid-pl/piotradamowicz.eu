@@ -2,6 +2,7 @@
 title: This website
 description: Looks best on a larger screen
 categories: [Websites]
+screenshot: /screenshots/this-website.webp
 technologies: [React, TypeScript, Vite, styled-components]
 links:
   - label: Source code on GitHub
