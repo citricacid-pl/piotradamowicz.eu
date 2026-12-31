@@ -16,6 +16,14 @@ test('a chosen track shows its details', async () => {
   expect(button).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('region', { name: 'Example track' })).toBeVisible();
   expect(screen.queryByText('Choose a track to play it here.')).toBeNull();
+
+  // Both the button by the player and the track itself close it.
+  fireEvent.click(screen.getByRole('button', { name: 'Go back to the list' }));
+  expect(button).toHaveAttribute('aria-expanded', 'false');
+  expect(button).toHaveFocus();
+  fireEvent.click(button);
+  fireEvent.click(button);
+  expect(screen.queryByRole('region', { name: 'Example track' })).toBeNull();
 });
 
 test('SoundCloud plays from the address of the track, Bandcamp from its embed code', () => {

@@ -226,8 +226,24 @@
     font-weight: 600;
 }
 
+.Music-stop {
+    justify-self: start;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 0;
+    background: #ff8dbb;
+    color: #120034;
+    font: 700 clamp(14px, 16 * var(--u), 18px)/1.2 'Chakra Petch', 'Trebuchet MS', sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.Music-stop:hover {
+    background: #FDDD88;
+}
+
 /* The hand of the rider reaches this far. */
-.Music-details > :not(.Music-player) {
+.Music-details > :not(.Music-player, .Music-stop) {
     padding-right: calc(34 * var(--u));
 }
 

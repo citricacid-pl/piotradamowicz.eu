@@ -33,6 +33,13 @@ export const Component = () => {
     if (chosen) document.getElementById(`track-${chosen}`)?.scrollIntoView?.({ block: 'nearest' });
   }, [chosen]);
 
+  /** Without its player the track goes silent. */
+  const stop = () => {
+    // The focus also brings the track back into view on a phone.
+    document.querySelector<HTMLElement>(`[aria-controls="track-${chosen}"]`)?.focus();
+    setChosen(null);
+  };
+
   const skipEntrance = () => {
     skip();
     screenRef.current?.focus();
@@ -61,7 +68,7 @@ export const Component = () => {
                     type="button"
                     aria-expanded={slug === chosen}
                     aria-controls={`track-${slug}`}
-                    onClick={() => setChosen(slug)}
+                    onClick={() => (slug === chosen ? stop() : setChosen(slug))}
                   >
                     <span className="Music-cover">
                       {data.cover ? <img src={data.cover} alt="" width="48" height="48" loading="lazy" /> : <Vinyl />}
@@ -78,6 +85,7 @@ export const Component = () => {
             {tracks.map(({ slug, lang: trackLang, data }) => (
               <section key={slug} id={`track-${slug}`} className="Music-details" aria-label={data.title} hidden={slug !== chosen}>
                 {slug === chosen && <Player track={data} />}
+                <button type="button" className="Music-stop" onClick={stop}>{playerUrl(data) ? t.stopTrack : t.backToTracks}</button>
                 {data.url && (
                   <a href={data.url} target="_blank" rel="noopener noreferrer">{t.listenOn} {serviceName(data.url)}</a>
                 )}
