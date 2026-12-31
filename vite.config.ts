@@ -1,10 +1,11 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import contact from './vite-plugins/contact.ts';
 import markdown from './vite-plugins/markdown.ts';
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [markdown(), react()],
+  plugins: [markdown(), contact(), react()],
   server: {
     port: 3000,
   },

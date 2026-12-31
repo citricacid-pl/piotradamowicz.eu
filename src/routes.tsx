@@ -21,12 +21,16 @@ function langRoutes(lang: Lang): RouteObject {
         ],
       },
       {
+        path: slugs.contact,
+        lazy: () => import('./pages/Contact'),
+        handle: { styles: 'src/pages/Contact.tsx' },
+      },
+      {
         element: <SectionLayout />,
         children: [
           { path: slugs.learning, lazy: () => import('./pages/Learning') },
           { path: `${slugs.learning}/:slug`, lazy: () => import('./pages/LearningEntry') },
           { path: slugs.music, lazy: () => import('./pages/Music') },
-          { path: slugs.contact, lazy: () => import('./pages/Contact') },
         ],
       },
     ],
