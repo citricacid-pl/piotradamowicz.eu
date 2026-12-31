@@ -31,6 +31,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           remote_folder: '/home/piotrada/www'
           local_folder: './build'
+          # Keep false: the server's www folder also holds the game in /arti, which is not part of this build.
           cleanup: false
           include: '[ "*", "**/*" ]'
           exclude: '["node_modules/**", "_secret.php", ".github/**", ".git/**", "*.env"]'
