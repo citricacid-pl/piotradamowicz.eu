@@ -6,7 +6,7 @@ Personal website of Piotr Adamowicz in a synthwave style. Talk to Piotr in Polis
 
 Read [docs/spec.md](docs/spec.md) before working on the look, scenes, content or routing. Parts marked **Decision** are agreed with Piotr: do not change them without his consent. When Piotr changes a decision, update the spec in the same change as the code.
 
-The spec describes the target site. The code already has the PL/EN routes, prerendering and content loading, and the home page has its target scene with the intro and the HUD. Flights between the home page and the sections work too. Projects and Contact have their target scenes with entrance animations. Learning and Music are still plain lists in the earlier look (`SectionLayout`), without scenes of their own.
+The spec describes the target site. The code already has the PL/EN routes, prerendering and content loading, and the home page has its target scene with the intro and the HUD. Flights between the home page and the sections work too. Learning, Projects and Contact have their target scenes with entrance animations. Music is still a plain list in the earlier look (`SectionLayout`), without a scene of its own.
 
 ## Scene graphics
 
