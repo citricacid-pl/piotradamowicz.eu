@@ -1,0 +1,324 @@
+/*
+ * HUD of the home page, after the boards "Scena-1b-HUD" and "Telefon-HUD". The scene behind it is Stage.css.
+ * The plain rules describe the final state. The intro and the flights are added on top of it,
+ * so without animations the HUD is there at once.
+ */
+.Home {
+    --u: min(100vw / 1440, 100vh / 810);
+    position: relative;
+    z-index: 11;
+    height: 100vh;
+    overflow: hidden;
+    color: #ecf7fd;
+    font-family: 'Chakra Petch', 'Trebuchet MS', sans-serif;
+}
+
+/* No specificity, so that the rules below can set margins. */
+:where(.Home) :where(h1, h2, p) {
+    margin: 0;
+}
+
+.Home a:focus-visible,
+.Home button:focus-visible {
+    outline: 3px solid #FDDD88;
+    outline-offset: 3px;
+}
+
+.Home-skip {
+    display: none;
+}
+
+.Home-hud {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 720 * var(--u));
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+    outline: none;
+}
+
+.Home-cockpit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.Home-screen {
+    position: absolute;
+    top: calc(84 * var(--u));
+    left: calc(250 * var(--u));
+    width: calc(940 * var(--u));
+    height: calc(500 * var(--u));
+    display: grid;
+    grid-template: auto auto 1fr / calc(400 * var(--u)) 1fr;
+    grid-template-areas: "logo menu" "welcome menu" "langs menu";
+    gap: calc(24 * var(--u)) calc(48 * var(--u));
+    align-items: start;
+}
+
+.Home-logo {
+    grid-area: logo;
+    font-size: calc(60 * var(--u));
+}
+
+.Home-welcome {
+    grid-area: welcome;
+    display: grid;
+    gap: calc(10 * var(--u));
+    padding: calc(18 * var(--u)) calc(20 * var(--u));
+    background: rgba(18, 0, 52, .86);
+    border: 2px solid #7d6bc9;
+    color: #c0d8fc;
+    font-size: max(15px, 20 * var(--u));
+    line-height: 1.4;
+}
+
+.Home-hello {
+    color: #ecf7fd;
+    font-size: max(20px, 30 * var(--u));
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.Home-langs {
+    grid-area: langs;
+    justify-self: start;
+    display: flex;
+    border: 2px solid #c0d8fc;
+    background: #120034;
+}
+
+.Home-langs a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+    color: #c0d8fc;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.Home-langs a[aria-current] {
+    background: #c0d8fc;
+    color: #120034;
+}
+
+.Home-menu {
+    grid-area: menu;
+    display: grid;
+    gap: calc(12 * var(--u));
+}
+
+.Home-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: calc(16 * var(--u)) calc(20 * var(--u));
+    background: rgba(18, 0, 52, .86);
+    border: 2px solid #7d6bc9;
+    color: #c0d8fc;
+    font-size: max(14px, 18 * var(--u));
+    line-height: 1.3;
+}
+
+.Home-item:hover,
+.Home-item:focus-within {
+    background: #4a0a66;
+    border-color: #FDDD88;
+}
+
+.Home-item h2 {
+    margin-bottom: 2px;
+    color: #ecf7fd;
+    font-size: max(19px, 28 * var(--u));
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.Home-item a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 18px;
+    background: #ff8dbb;
+    color: #120034;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* The link covers the whole item, with its border. */
+.Home-item a::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+}
+
+.Home-item a:hover {
+    background: #FDDD88;
+}
+
+/* Phones and upright tablets: no cockpit, a panel with the menu below the rider. */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+    .Home {
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+    }
+
+    .Home-cockpit {
+        display: none;
+    }
+
+    .Home-hud {
+        position: relative;
+        left: 0;
+        flex: 1;
+        width: auto;
+        height: auto;
+        display: flex;
+    }
+
+    .Home-screen {
+        position: static;
+        flex: 1;
+        width: auto;
+        height: auto;
+        min-width: 0;
+        grid-template: auto minmax(120px, 1fr) auto auto / 1fr auto;
+        grid-template-areas: "logo langs" ". ." "welcome welcome" "menu menu";
+        gap: 0;
+    }
+
+    .Home-logo {
+        margin: 24px 0 0 20px;
+        font-size: 34px;
+    }
+
+    .Home-langs {
+        margin: 24px 20px 0 0;
+    }
+
+    .Home-welcome,
+    .Home-menu {
+        padding: 18px 16px 0;
+        background: #120034;
+        border: 0;
+    }
+
+    .Home-welcome {
+        gap: 4px;
+        border-top: 4px solid #c0d8fc;
+        font-size: 16px;
+        line-height: 1.35;
+    }
+
+    .Home-hello {
+        font-size: 22px;
+    }
+
+    .Home-menu {
+        gap: 12px;
+        padding: 14px 16px 20px;
+    }
+
+    .Home-item {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .Home-item h2 {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .Home_intro .Home-skip {
+        position: absolute;
+        right: 40px;
+        bottom: 40px;
+        z-index: 1;
+        display: block;
+        height: 48px;
+        padding: 0 22px;
+        border: 2px solid #c0d8fc;
+        background: #120034;
+        color: #ecf7fd;
+        font: 600 18px 'Chakra Petch', 'Trebuchet MS', sans-serif;
+        cursor: pointer;
+        animation: home-leave .3s 4.6s both;
+    }
+
+    .Home_intro .Home-skip:hover {
+        color: #FDDD88;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900.02px) and (min-aspect-ratio: 1001/1000) {
+    .Home-hud {
+        transform-origin: 50% 40%;
+    }
+
+    .Home_intro .Home-hud {
+        animation: home-hud-in .7s ease-out 5.2s both;
+    }
+
+    .Home_arriving .Home-hud {
+        animation: home-hud-in .7s ease-out .5s both;
+    }
+
+    .Home_leaving .Home-hud {
+        animation: home-hud-out .6s ease-in both;
+    }
+}
+
+/* On a phone only the panel moves. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+    .Home_intro .Home-skip {
+        right: 20px;
+        bottom: 20px;
+        animation-delay: 1.6s;
+    }
+
+    .Home_intro :is(.Home-welcome, .Home-menu) {
+        animation: home-panel-in .7s ease-out 1.6s both;
+    }
+
+    .Home_arriving :is(.Home-welcome, .Home-menu) {
+        animation: home-panel-in .6s ease-out both;
+    }
+
+    .Home_leaving :is(.Home-welcome, .Home-menu) {
+        animation: home-panel-out .4s ease-in both;
+    }
+
+    .Home_leaving :is(.Home-logo, .Home-langs) {
+        animation: home-leave .4s both;
+    }
+}
+
+@keyframes home-hud-in {
+    from { transform: scale(.4); opacity: 0; visibility: hidden; }
+}
+
+@keyframes home-hud-out {
+    to { transform: scale(.4); opacity: 0; visibility: hidden; }
+}
+
+@keyframes home-leave {
+    to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes home-panel-in {
+    from { transform: translateY(100%); visibility: hidden; }
+}
+
+@keyframes home-panel-out {
+    to { transform: translateY(100%); visibility: hidden; }
+}

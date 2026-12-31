@@ -1,0 +1,551 @@
+/*
+ * Construction site, after the boards "Scena-4a-Budowa", "Scena-4-Projekty" and "Telefon-Projekty".
+ * The plain rules describe the final state. The entrance is a timeline added on top of it at the end of the file,
+ * so without animations, or on a visit straight from a link, the screen is there at once.
+ *
+ * --k: one unit of the 1440 by 810 city, which covers the window
+ * --u: one unit of the crane with the screen, which fits in the window
+ */
+.Projects {
+    --k: max(100vw / 1440, 100vh / 810);
+    --u: min(100vw / 1440, 100vh / 810);
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    background: #120034;
+    color: #ecf7fd;
+    font-family: 'Chakra Petch', 'Trebuchet MS', sans-serif;
+}
+
+/* No specificity, so that the rules below can set margins. */
+:where(.Projects) :where(h1, h2, p) {
+    margin: 0;
+}
+
+:where(.Projects) :where(a) {
+    color: #ecf7fd;
+}
+
+:where(.Projects) :where(a:hover) {
+    color: #FDDD88;
+}
+
+.Projects a:focus-visible,
+.Projects button:focus-visible {
+    outline: 3px solid #FDDD88;
+    outline-offset: 2px;
+}
+
+.Projects svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.Projects-phoneTrolley.Projects-phoneTrolley {
+    display: none;
+}
+
+.Projects-view,
+.Projects-rig,
+.Projects-hang {
+    position: absolute;
+    inset: 0;
+}
+
+.Projects-city,
+.Projects-building {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 720 * var(--k));
+    width: calc(1440 * var(--k));
+    height: calc(810 * var(--k));
+}
+
+.Projects-crane,
+.Projects-trolley,
+.Projects-ropes {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 720 * var(--u));
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+}
+
+/* The backdrop makes no layer of its own: the screen passes between the building and the crane with its cabin. */
+.Projects-building { z-index: 2; }
+.Projects-rig { z-index: 2; }
+.Projects-crane { z-index: 3; pointer-events: none; }
+.Projects-trolley { z-index: 4; pointer-events: none; }
+
+/* Hangs on the trolley. */
+.Projects-hang {
+    transform-origin: calc(50% + 105 * var(--u)) calc(128 * var(--u));
+}
+
+.Projects-screen {
+    position: absolute;
+    top: calc(210 * var(--u));
+    bottom: calc(60 * var(--u));
+    left: calc(50% - 320 * var(--u));
+    width: calc(900 * var(--u));
+    box-sizing: border-box;
+    padding: calc(16 * var(--u));
+    border: calc(6 * var(--u)) solid #120034;
+    background: linear-gradient(180deg, #ff7db0 0, #ED277E 12%, #8b1268 70%, #380552 100%);
+    box-shadow: 0 0 60px rgba(237, 39, 126, .6);
+    outline: none;
+}
+
+.Projects-display {
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0 0;
+    background: #120034;
+}
+
+.Projects-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px max(8px, 12 * var(--u));
+    padding: 0 max(12px, 20 * var(--u));
+}
+
+.Projects-title {
+    margin-right: auto;
+    font-size: max(22px, 34 * var(--u));
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.Projects-nav {
+    display: flex;
+    gap: calc(4 * var(--u));
+}
+
+.Projects-nav a,
+.Projects-langs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 max(4px, 12 * var(--u));
+    font-size: clamp(14px, 16 * var(--u), 18px);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.Projects-langs {
+    display: flex;
+    border: 2px solid #c0d8fc;
+}
+
+.Projects-langs a {
+    height: 40px;
+    min-width: clamp(36px, 48 * var(--u), 48px);
+    box-sizing: border-box;
+    padding: 0;
+}
+
+.Projects-nav a[aria-current],
+.Projects-langs a[aria-current],
+.Projects-filters button[aria-pressed=true] {
+    background: #c0d8fc;
+    color: #120034;
+}
+
+/* Taller content scrolls inside the screen. */
+.Projects-page {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px max(12px, 20 * var(--u)) 16px;
+    scrollbar-color: #7d6bc9 transparent;
+}
+
+.Projects-filters {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.Projects-filters button {
+    flex: none;
+    height: 44px;
+    padding: 0 14px;
+    border: 2px solid #c0d8fc;
+    background: transparent;
+    color: #ecf7fd;
+    font: 600 16px 'Chakra Petch', 'Trebuchet MS', sans-serif;
+    cursor: pointer;
+}
+
+.Projects-filters button:hover {
+    border-color: #FDDD88;
+}
+
+.Projects-cards {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(200px, 30%), 1fr));
+    gap: 14px;
+}
+
+.Projects-card {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #7d6bc9;
+    background: #1d0647;
+}
+
+.Projects-shot {
+    height: max(110px, 190 * var(--u));
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #2a0a5c;
+    color: #c0d8fc;
+    font-size: 15px;
+    text-align: center;
+}
+
+.Projects-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.Projects-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 14px 14px;
+    color: #c0d8fc;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.Projects-info h2 {
+    color: #ecf7fd;
+    font-size: 21px;
+    line-height: 1.2;
+}
+
+.Projects-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 0 16px;
+    background: #ff8dbb;
+    color: #120034;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.Projects-button:hover {
+    background: #FDDD88;
+    color: #120034;
+}
+
+.Projects-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+}
+
+.Projects-details > img {
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    border: 2px solid #7d6bc9;
+}
+
+.Projects-text {
+    display: grid;
+    gap: 14px;
+    color: #c0d8fc;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+/* A project without a screenshot. */
+.Projects-text:first-child {
+    grid-column: 1 / -1;
+}
+
+.Projects-text h1 {
+    color: #ecf7fd;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.Projects-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.Projects-back {
+    padding: 10px 0;
+    font-weight: 600;
+}
+
+/* Phones and upright tablets: a strip with the cabin, and the panel in the normal flow below it. */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+    .Projects {
+        --u: min(100vw / 390, 40svh / 240);
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+    }
+
+    .Projects-view {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .Projects-backdrop {
+        position: relative;
+        flex: none;
+        height: calc(240 * var(--u));
+        overflow: hidden;
+    }
+
+    .Projects-city,
+    .Projects-building,
+    .Projects-crane {
+        top: calc(-72 * var(--u));
+        left: calc(-14 * var(--u));
+        width: calc(1440 * var(--u));
+        height: calc(810 * var(--u));
+    }
+
+    .Projects-trolley,
+    .Projects-ropes {
+        display: none;
+    }
+
+    .Projects-phoneTrolley.Projects-phoneTrolley {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 3;
+        display: block;
+        width: calc(100 * var(--u));
+        height: calc(240 * var(--u));
+    }
+
+    .Projects-rig,
+    .Projects-hang {
+        position: static;
+        flex: 1;
+        display: flex;
+        min-width: 0;
+    }
+
+    .Projects-screen {
+        position: relative;
+        inset: 0;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        margin: -8px 4px 0;
+        padding: 8px 8px 0;
+        border: 0;
+        border-top: 4px solid #FDDD88;
+        box-shadow: none;
+    }
+
+    .Projects-display {
+        padding-top: 8px;
+        gap: 10px;
+    }
+
+    .Projects-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    .Projects-langs a {
+        min-width: 44px;
+    }
+
+    .Projects-nav {
+        grid-area: 1 / 1 / 2 / 3;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0;
+        margin: 0 -4px;
+    }
+
+    .Projects-nav a {
+        padding: 0 6px;
+        font-size: 15px;
+    }
+
+    .Projects-title {
+        font-size: 30px;
+    }
+
+    .Projects-page {
+        overflow: visible;
+        padding: 2px 12px 16px;
+    }
+
+    .Projects-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: -4px -12px -4px -4px;
+        padding: 4px 12px 4px 4px;
+    }
+
+    .Projects-cards {
+        flex: none;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .Projects-card {
+        flex-direction: row;
+    }
+
+    .Projects-shot {
+        flex: none;
+        width: 30%;
+        height: auto;
+        position: relative;
+    }
+
+    .Projects-shot img {
+        position: absolute;
+        inset: 0;
+    }
+
+    .Projects-info {
+        padding: 10px 12px 12px;
+    }
+
+    .Projects-details {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .Projects .Car { animation: projects-car 16s linear infinite; }
+    .Projects .Car_2 { animation-duration: 23s; animation-delay: -9s; }
+
+    .Projects-levers {
+        transform-origin: 274px 300px;
+    }
+}
+
+/*
+ * Entrance on a large screen. Until 3.9s it is Arrival.css: the rider lands and the camera comes up to the cabin.
+ *   3.9 - 5.5  the rider moves the levers, the camera goes back
+ *   4.9 - 6.7  the trolley brings the screen along the jib, from beyond the right edge
+ *   4.9 - 7.5  the screen swings on its ropes and settles
+ *   6.7 - 7.1  the screen turns on
+ * One transform animation per element: browsers draw stacked ones unevenly.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900.02px) and (min-aspect-ratio: 1001/1000) {
+    .Projects-hang {
+        animation: projects-hang 6s ease-in-out infinite;
+    }
+
+    .Projects_entering {
+        --skip-until: 6.7s;
+    }
+
+    .Projects_entering .Projects-view {
+        transform-origin: calc(50% - 515 * var(--u)) calc(226 * var(--u));
+        animation: projects-from-cabin 1s ease-in-out 4.5s both;
+    }
+
+    .Projects_entering .Projects-levers {
+        animation: projects-levers 2.6s ease-in-out 3.9s both;
+    }
+
+    .Projects_entering :is(.Projects-rig, .Projects-trolley) {
+        animation: projects-slide 1.8s cubic-bezier(.3, .1, .25, 1) 4.9s both;
+    }
+
+    .Projects_entering .Projects-hang {
+        animation: projects-swing 2.6s ease-in-out 4.9s both;
+    }
+
+    .Projects_entering .Projects-display > * {
+        animation: scene-turn-on .4s linear 6.7s both;
+    }
+}
+
+/* On a phone only the panel comes up. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+    .Projects_entering {
+        overflow: clip;
+    }
+
+    .Projects_entering .Projects-levers {
+        animation: projects-levers 1.4s ease-in-out .8s both;
+    }
+
+    .Projects_entering .Projects-screen {
+        animation: projects-panel-up .8s ease-out 1s both;
+    }
+
+    .Projects_entering .Projects-display > * {
+        animation: scene-turn-on .4s linear 1.8s both;
+    }
+}
+
+@keyframes projects-car { from { transform: translateX(-80px); } to { transform: translateX(1520px); } }
+@keyframes projects-hang { 0%, 100% { transform: rotate(-.35deg); } 50% { transform: rotate(.35deg); } }
+
+@keyframes projects-from-cabin {
+    from { transform: translate(calc(515 * var(--u)), calc(50vh - 226 * var(--u))) scale(4); }
+}
+
+@keyframes projects-levers {
+    0%, 100% { transform: none; }
+    20%, 45% { transform: rotate(-14deg); }
+    70%, 85% { transform: rotate(12deg); }
+}
+
+@keyframes projects-slide {
+    from { transform: translateX(calc(50vw + 420 * var(--u))); }
+}
+
+/* The screen lags behind the trolley, then swings past it. Ends where projects-hang begins. */
+@keyframes projects-swing {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-2.6deg); }
+    55% { transform: rotate(1.5deg); }
+    78% { transform: rotate(-.8deg); }
+    100% { transform: rotate(-.35deg); }
+}
+
+@keyframes projects-panel-up { from { transform: translateY(100svh); } }

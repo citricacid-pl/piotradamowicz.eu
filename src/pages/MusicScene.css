@@ -1,0 +1,532 @@
+/*
+ * Club, after the boards "Scena-3a-Klub", "Scena-3-Muzyka" and "Telefon-Muzyka".
+ * The plain rules describe the final state; the entrance at the end of the file is a timeline added on top of it.
+ *
+ * --k: one unit of the 1440 by 810 hall, which covers the window and keeps to its right edge
+ * --u: one unit of the jukebox and the rider, who stand at the left edge
+ */
+.Music {
+    --k: max(100vw / 1440, 100vh / 810);
+    --u: min(100vw / 1250, 100vh / 810);
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    background: #120034;
+    color: #ecf7fd;
+    font-family: 'Chakra Petch', 'Trebuchet MS', sans-serif;
+}
+
+/* No specificity, so that the rules below can set margins. */
+:where(.Music) :where(h1, p, ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:where(.Music) :where(a) {
+    color: #ecf7fd;
+}
+
+:where(.Music) :where(a:hover) {
+    color: #FDDD88;
+}
+
+.Music a:focus-visible,
+.Music button:focus-visible {
+    outline: 3px solid #FDDD88;
+    outline-offset: 2px;
+}
+
+.Music-view {
+    position: absolute;
+    inset: 0;
+}
+
+.Music-view svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.Music-club {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: calc(1440 * var(--k));
+    height: calc(810 * var(--k));
+}
+
+.Music-jukebox,
+.Music-rider {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+    pointer-events: none;
+}
+
+.Music-screen {
+    outline: none;
+}
+
+.Music-arch,
+.Music-phoneButtons {
+    display: none;
+}
+
+.Music-title {
+    position: absolute;
+    bottom: calc(630 * var(--u));
+    left: calc(112 * var(--u));
+    width: calc(356 * var(--u));
+    color: #FDDD88;
+    font-size: calc(44 * var(--u));
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+}
+
+.Music-langs,
+.Music-nav {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    border: 2px solid #7d6bc9;
+    background: rgba(18, 0, 52, .9);
+}
+
+.Music-nav {
+    right: 122px;
+    gap: calc(4 * var(--u));
+}
+
+.Music-langs a,
+.Music-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 max(8px, 14 * var(--u));
+    font-size: clamp(15px, 17 * var(--u), 20px);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.Music-langs a {
+    width: 46px;
+    padding: 0;
+}
+
+.Music-langs a[aria-current],
+.Music-nav a[aria-current] {
+    background: #c0d8fc;
+    color: #120034;
+}
+
+/* An open album: the way back and the title. */
+.Music-album {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Music-album a {
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #7d6bc9;
+    font-size: 22px;
+    text-decoration: none;
+}
+
+.Music-album a:hover {
+    border-color: #FDDD88;
+}
+
+.Music-album h1 {
+    font-size: clamp(20px, 24 * var(--u), 30px);
+    line-height: 1.15;
+}
+
+/* The list scrolls, and the player stays below it. */
+.Music-page {
+    position: absolute;
+    bottom: calc(146 * var(--u));
+    left: calc(104 * var(--u));
+    box-sizing: border-box;
+    width: calc(372 * var(--u));
+    height: calc(478 * var(--u));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 calc(8 * var(--u));
+}
+
+.Music-tracks {
+    flex: 0 1 auto;
+    min-height: 80px;
+    overflow-y: auto;
+    display: grid;
+    gap: 10px;
+    /* Room for the focus outline. */
+    padding: 5px;
+    margin: 0 -5px;
+    scrollbar-color: #7d6bc9 transparent;
+}
+
+.Music-item {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border: 2px solid #7d6bc9;
+    background: #1d0647;
+    color: #ecf7fd;
+    font: 400 16px/1.3 'Chakra Petch', 'Trebuchet MS', sans-serif;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.Music-item:hover,
+.Music-item[aria-expanded=true] {
+    border-color: #FDDD88;
+    background: #4a0a66;
+}
+
+.Music-item_album::after {
+    content: '→' / '';
+    margin-left: auto;
+    font-size: 22px;
+}
+
+/* More covers under the first one. */
+.Music-item_album .Music-cover {
+    margin-right: 6px;
+    box-shadow: 4px 4px 0 -1px #1d0647, 4px 4px 0 #7d6bc9, 8px 8px 0 -1px #1d0647, 8px 8px 0 #7d6bc9;
+    background: #2a0a5c;
+}
+
+.Music-label {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+    color: #c0d8fc;
+}
+
+.Music-label strong {
+    color: #ecf7fd;
+    font-size: clamp(18px, 20 * var(--u), 24px);
+    line-height: 1.2;
+}
+
+.Music-cover {
+    flex: none;
+    width: 48px;
+    height: 48px;
+}
+
+.Music-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.Music-about {
+    flex: none;
+    max-height: 35%;
+    overflow-y: auto;
+    display: grid;
+    gap: 8px;
+    padding-right: calc(34 * var(--u));
+    color: #c0d8fc;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.Music-hint {
+    padding: 10px 12px;
+    border: 2px dashed #7d6bc9;
+    color: #c0d8fc;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.Music-details:not([hidden]) {
+    flex: none;
+    max-height: calc(100% - 100px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    display: grid;
+    gap: 8px;
+    color: #c0d8fc;
+    font-size: 16px;
+    line-height: 1.35;
+    scrollbar-color: #7d6bc9 transparent;
+}
+
+.Music-service {
+    justify-self: start;
+    padding-block: 9px;
+    font-weight: 600;
+}
+
+.Music-stop {
+    justify-self: start;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 0;
+    background: #ff8dbb;
+    color: #120034;
+    font: 700 clamp(14px, 16 * var(--u), 18px)/1.2 'Chakra Petch', 'Trebuchet MS', sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.Music-stop:hover {
+    background: #FDDD88;
+}
+
+/* The hand of the rider reaches this far. */
+.Music-details > :not(.Music-player, .Music-stop) {
+    padding-right: calc(34 * var(--u));
+}
+
+/* The height of the small Bandcamp player; the one from SoundCloud adapts. */
+.Music-player {
+    display: block;
+    width: 100%;
+    height: 120px;
+    border: 0;
+    background: #1d0647;
+}
+
+/* Phones and upright tablets: the dance floor above, and a jukebox as high as its content below it. */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+    .Music {
+        --u: min(100vw / 390, 31svh / 260);
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+    }
+
+    .Music-view {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .Music-backdrop {
+        flex: none;
+        position: relative;
+        height: calc(260 * var(--u));
+        overflow: hidden;
+    }
+
+    /* The part of the hall with the DJs. */
+    .Music-club {
+        --k: calc(.7143 * var(--u));
+        inset: calc(-205 * var(--k)) auto auto calc(50% - 1103 * var(--k));
+    }
+
+    .Music-jukebox,
+    .Music-rider {
+        display: none;
+    }
+
+    .Music-langs {
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+    }
+
+    .Music-screen {
+        --arch: calc(130 * var(--u));
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: calc(-26 * var(--u));
+        padding: calc(48 * var(--u)) 38px 14px;
+    }
+
+    .Music-arch,
+    .Music-arch i {
+        position: absolute;
+        inset: 0 0 -3px;
+        z-index: -1;
+        display: block;
+        border: 3px solid #120034;
+        border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0;
+        background: linear-gradient(180deg, #ff7db0 0, #ED277E 22%, #8b1268 65%, #380552 100%);
+    }
+
+    .Music-arch i {
+        inset: 5px 5px 0;
+        z-index: auto;
+        border: 6px solid #FDDD88;
+        border-bottom: 0;
+        background: none;
+    }
+
+    .Music-arch i:nth-child(2) {
+        inset: 15px 13px 0;
+        border-width: 5px;
+        border-color: #35a7ff;
+    }
+
+    .Music-arch i:nth-child(3) {
+        inset: 24px 20px 0;
+        border: 0;
+        background: #120034;
+    }
+
+    .Music-title {
+        position: static;
+        width: auto;
+        font-size: 34px;
+    }
+
+    .Music-nav {
+        position: static;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0;
+        align-self: center;
+        width: calc(100% + 8px);
+        max-width: 420px;
+        margin: 0 -4px;
+        border: 0;
+        background: none;
+    }
+
+    .Music-nav a {
+        padding: 0 4px;
+        font-size: 14px;
+    }
+
+    .Music-page {
+        position: static;
+        flex: 1;
+        width: auto;
+        height: auto;
+        padding: 0;
+    }
+
+    .Music-tracks,
+    .Music-about,
+    .Music-details:not([hidden]) {
+        flex: none;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .Music-phoneButtons {
+        display: block;
+        width: min(100%, 310px);
+        margin: 0 auto;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .Club-laser { animation: music-sweep 5s ease-in-out infinite; }
+    .Club-laser_1 { animation-duration: 3.8s; }
+    .Club-beam { animation: music-sweep 5s ease-in-out infinite; }
+    .Club-tile { animation: music-tile 2s steps(2, end) infinite; }
+    .Club-tile_1 { animation-delay: -.7s; }
+    .Club-tile_2 { animation-delay: -1.4s; }
+    .Club-hop { animation: music-hop .5s ease-in-out infinite; }
+    .Club-hop_1 { animation-delay: -.25s; }
+    .Club-nod { animation: music-nod .5s ease-in-out infinite; }
+    .Club-spill { animation: music-spill 2s ease-in-out infinite; }
+
+    .Music-arm { transform-origin: -104px 252px; }
+
+    .Music-item[aria-expanded=true] svg { animation: music-spin 3s linear infinite; }
+}
+
+/*
+ * Entrance on a large screen. Until 3.9s it is Arrival.css: the rider lands and the camera goes in through the door.
+ *   3.9 - 5.2  the camera goes back from the dance floor
+ *   4.5 - 6.0  the rider walks to the jukebox
+ *   6.0 - 6.4  presses a button
+ *   6.4 - 6.8  the jukebox turns on
+ * One transform animation per element: browsers draw stacked ones unevenly.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900.02px) and (min-aspect-ratio: 1001/1000) {
+    .Music_entering {
+        --skip-until: 6.4s;
+    }
+
+    .Music_entering .Music-view {
+        transform-origin: calc(100% - 330 * var(--k)) calc(100% - 330 * var(--k));
+        animation: music-go-back 1.3s ease-in-out 3.9s both;
+    }
+
+    .Music_entering .Music-rider {
+        animation: music-walk 1.5s cubic-bezier(.3, .3, .4, 1) 4.5s both;
+    }
+
+    .Music_entering .Music-body {
+        animation: music-step .3s ease-in-out 4.5s 5;
+    }
+
+    .Music_entering .Music-arm {
+        animation: music-press .5s ease-in-out 5.9s both;
+    }
+
+    .Music_entering :is(.Music-lights, .Music-screen, .Music-langs) {
+        animation: scene-turn-on .4s linear 6.4s both;
+    }
+}
+
+/* On a phone only the jukebox comes up and turns on. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+    .Music_entering {
+        overflow: clip;
+    }
+
+    .Music_entering .Music-screen {
+        animation: music-come-up .8s ease-out .9s both;
+    }
+
+    .Music_entering .Music-screen > :not(.Music-arch) {
+        animation: scene-turn-on .4s linear 1.7s both;
+    }
+}
+
+@keyframes music-sweep { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes music-tile { 50% { opacity: .6; } }
+@keyframes music-spill { 0%, 100% { opacity: .75; } 50% { opacity: .5; } }
+@keyframes music-hop { 50% { transform: translateY(-12px); } }
+@keyframes music-nod { 50% { transform: translateY(5px); } }
+@keyframes music-spin { to { transform: rotate(360deg); } }
+
+@keyframes music-go-back { from { transform: scale(2.1); } }
+@keyframes music-walk { from { transform: translateX(100vw); } }
+@keyframes music-step { 50% { transform: translateY(-9px); } }
+@keyframes music-come-up { from { transform: translateY(100svh); } }
+
+/* The arm hangs, then reaches for the button. */
+@keyframes music-press {
+    from { transform: rotate(-32deg); }
+    70% { transform: rotate(4deg); }
+}

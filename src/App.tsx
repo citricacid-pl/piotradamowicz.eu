@@ -1,10 +1,14 @@
-import { RouterProvider } from 'react-router/dom';
+import { StrictMode, type ReactNode } from 'react';
 import './App.css';
-import router from './router';
+import ScrollWatchContextProvider from './context/ScrollWatchContext';
+import './index.css';
 
-function App() {
+/** Everything around the router, the same in the browser and in prerendering. */
+function App({ children }: { children: ReactNode }) {
   return (
-    <RouterProvider router={router} />
+    <StrictMode>
+      <ScrollWatchContextProvider>{children}</ScrollWatchContextProvider>
+    </StrictMode>
   );
 }
 

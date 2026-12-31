@@ -1,0 +1,25 @@
+.LogoText {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Faster One', monospace;
+    font-weight: 400;
+    line-height: .96;
+}
+
+.LogoText-row {
+    position: relative;
+    text-shadow: 5px 5px 0 orange;
+}
+
+/* Drawn over the row, which itself shows only as the orange shadow. */
+.LogoText-row::after {
+    content: attr(data-text) / '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    text-shadow: none;
+    background: linear-gradient(179deg, #35a7ff 0%, #080516 29%, #073bee 30%, #70a0f4 31%, #c0d8fc 39%, #ecf7fd 48%, #00000b 57%, #7216a1 63%, #080516 65%, #a721da 67%, #4f1279 79%, #080516 81%, #b12be2 96%, #c542f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

@@ -1,0 +1,503 @@
+/*
+ * Classroom, after the boards "Scena-2a-Szkola", "Scena-2-Learning" and "Telefon-Learning".
+ * The plain rules describe the final state; the entrance at the end of the file is a timeline added on top of it.
+ *
+ * --k: one unit of the 1440 by 810 room, which covers the window
+ * --u: one unit of the tablet with the hands; the tablet fits in the window, the forearms may go beyond it
+ */
+.Learning {
+    --k: max(100vw / 1440, 100vh / 810);
+    --u: min(100vw / 1060, 100vh / 810);
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    background: #120034;
+    color: #7dff9b;
+    font-family: 'Chakra Petch', 'Trebuchet MS', sans-serif;
+}
+
+/* No specificity, so that the rules below can set margins. */
+:where(.Learning) :where(h1, h2, p, ul) {
+    margin: 0;
+    padding: 0;
+}
+
+:where(.Learning) :where(a) {
+    color: #7dff9b;
+}
+
+:where(.Learning) :where(a:hover) {
+    color: #d6ffe0;
+}
+
+.Learning a:focus-visible,
+.Learning button:focus-visible {
+    outline: 3px solid #FDDD88;
+    outline-offset: 2px;
+}
+
+.Learning-view {
+    position: absolute;
+    inset: 0;
+}
+
+.Learning-view svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.Learning-room {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 720 * var(--k));
+    width: calc(1440 * var(--k));
+    height: calc(810 * var(--k));
+}
+
+.Learning-tablet {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 720 * var(--u));
+    width: calc(1440 * var(--u));
+    height: calc(810 * var(--u));
+}
+
+.Learning-body {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.Learning-phoneAntenna,
+.Learning-phoneKnobs {
+    display: none;
+}
+
+.Learning-screen {
+    position: absolute;
+    top: calc(216 * var(--u));
+    left: calc(367.6 * var(--u));
+    width: calc(612 * var(--u));
+    height: calc(495 * var(--u));
+    overflow: hidden;
+    border-radius: calc(23.4 * var(--u));
+    background: #04220f;
+    outline: none;
+}
+
+/* Lines and the glow of the tube. */
+.Learning-screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, .2) 0 1px, transparent 1px 4px),
+        radial-gradient(circle at 50% 45%, rgba(125, 255, 155, .13), rgba(0, 0, 0, .35) 100%);
+}
+
+.Learning-display {
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: calc(8 * var(--u));
+    padding-top: calc(14 * var(--u));
+}
+
+.Learning-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: calc(6 * var(--u)) 8px;
+    padding: 0 max(12px, 22 * var(--u));
+}
+
+.Learning-nav {
+    grid-column: 1 / 3;
+    display: flex;
+    gap: calc(4 * var(--u));
+}
+
+.Learning-nav a,
+.Learning-langs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 max(4px, 13 * var(--u));
+    font-size: clamp(14px, 17 * var(--u), 20px);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.Learning-title {
+    justify-self: start;
+    font-size: max(26px, 36 * var(--u));
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+}
+
+.Learning-langs {
+    display: flex;
+    border: 2px solid #7dff9b;
+}
+
+.Learning-langs a {
+    box-sizing: border-box;
+    min-width: clamp(36px, 44 * var(--u), 48px);
+    height: 40px;
+    padding: 0;
+}
+
+.Learning-nav a[aria-current],
+.Learning-langs a[aria-current] {
+    background: #7dff9b;
+    color: #04220f;
+}
+
+/* Taller content scrolls inside the screen. */
+.Learning-page {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px max(12px, 22 * var(--u)) calc(20 * var(--u));
+    scrollbar-color: #2f8a4b transparent;
+}
+
+.Learning-entries {
+    display: grid;
+    gap: 11px;
+    list-style: none;
+}
+
+.Learning-entries li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px;
+    border: 2px solid #2f8a4b;
+}
+
+/* Halftone picture. */
+.Learning-entries li::before {
+    content: '';
+    flex: none;
+    width: clamp(56px, 83 * var(--u), 110px);
+    aspect-ratio: 92 / 64;
+    background: repeating-linear-gradient(0deg, #2f8a4b 0 3px, #0b3a1c 3px 6px);
+}
+
+.Learning-info {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+    color: #5fd67f;
+    font-size: clamp(15px, 16 * var(--u), 19px);
+    line-height: 1.35;
+}
+
+.Learning-info h2 {
+    color: #7dff9b;
+    font-size: clamp(19px, 20 * var(--u), 26px);
+    line-height: 1.2;
+}
+
+.Learning small {
+    font-size: max(14px, .9em);
+}
+
+.Learning-button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 2px solid #7dff9b;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.Learning-button:hover {
+    background: #7dff9b;
+    color: #04220f;
+}
+
+.Learning-entry {
+    display: grid;
+    /* Wide code scrolls in its own box. */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 10px;
+    font-size: clamp(16px, 17 * var(--u), 21px);
+    line-height: 1.5;
+}
+
+.Learning-entry h1 {
+    font-size: clamp(24px, 28 * var(--u), 36px);
+    line-height: 1.2;
+}
+
+.Learning-entry > p {
+    color: #5fd67f;
+}
+
+.Learning-entry > div {
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+.Learning-entry > div > * + * {
+    margin-top: 14px;
+}
+
+.Learning-entry > div :is(h2, h3) {
+    margin-top: 22px;
+    line-height: 1.25;
+}
+
+.Learning-entry > div :is(ul, ol) {
+    padding-left: 1.4em;
+}
+
+.Learning-entry > div img {
+    max-width: 100%;
+    height: auto;
+}
+
+.Learning-entry code {
+    font-size: .92em;
+}
+
+.Learning-entry pre {
+    margin-bottom: 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    border: 2px solid #2f8a4b;
+    background: #021408;
+}
+
+/* Phones and upright tablets: the classroom above, and the tablet as high as its content below it. */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+    .Learning {
+        --u: min(100vw / 390, 26svh / 150);
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+    }
+
+    .Learning-view {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+    }
+
+    .Learning-room {
+        top: 0;
+        bottom: auto;
+        left: calc(-14.6 * var(--u));
+        width: calc(1301 * var(--u));
+        height: calc(732 * var(--u));
+    }
+
+    .Learning-body {
+        display: none;
+    }
+
+    .Learning-tablet {
+        position: relative;
+        inset: 0;
+        z-index: 0;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        height: auto;
+        margin-top: calc(147 * var(--u));
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Dark outline and the pink case, with cut corners. */
+    .Learning-tablet::before,
+    .Learning-tablet::after {
+        --cut: 18px;
+        content: '';
+        position: absolute;
+        inset: 0 1px;
+        z-index: -1;
+        background: #120034;
+        clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%, 0 var(--cut));
+    }
+
+    .Learning-tablet::after {
+        --cut: 17px;
+        inset: 3px 4px 0;
+        background:
+            linear-gradient(#FDDD88 0 0) top / 100% 4px no-repeat,
+            linear-gradient(180deg, #ff7db0 0, #ED277E 22%, #8b1268 65%, #380552 100%);
+    }
+
+    .Learning-phoneAntenna {
+        position: absolute;
+        right: calc(46 * var(--u));
+        bottom: calc(100% - 9 * var(--u));
+        z-index: -1;
+        display: block;
+        width: calc(64 * var(--u));
+        height: calc(116 * var(--u));
+    }
+
+    .Learning-screen {
+        position: relative;
+        inset: 0;
+        flex: 1;
+        display: flex;
+        width: auto;
+        height: auto;
+        margin: 24px 14px 0;
+        border: 8px solid #120034;
+        border-radius: 26px;
+    }
+
+    .Learning-display {
+        flex: 1;
+        min-width: 0;
+        height: auto;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .Learning-header {
+        gap: 12px 8px;
+        padding: 0 12px;
+    }
+
+    .Learning-nav {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0;
+        margin: 0 -4px;
+    }
+
+    .Learning-nav a {
+        padding: 0 6px;
+        font-size: 15px;
+    }
+
+    .Learning-title {
+        font-size: 32px;
+    }
+
+    .Learning-langs a {
+        min-width: 44px;
+    }
+
+    .Learning-page {
+        overflow: visible;
+        padding: 0 12px 4px;
+    }
+
+    .Learning-entries li {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .Learning-entries li::before {
+        width: 56px;
+        aspect-ratio: 1;
+    }
+
+    .Learning-info {
+        flex-basis: 110px;
+    }
+
+    .Learning-button {
+        min-height: 44px;
+        padding: 0 12px;
+    }
+
+    .Learning-phoneKnobs {
+        display: block;
+        flex: none;
+        overflow: hidden;
+        aspect-ratio: 390 / 116;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .Learning-screen::after { animation: learning-flicker 4s linear infinite; }
+
+    .Learning-body .Learning-antenna { transform-origin: 1040px 92px; }
+    .Learning-body .Learning-needle { transform-origin: 1094px 214px; }
+    .Learning-body .Learning-needle_2 { transform-origin: 1094px 346px; }
+    .Learning-phoneAntenna .Learning-antenna { transform-origin: 296px 150px; }
+    .Learning-phoneKnobs .Learning-needle { transform-origin: 150px 784px; }
+    .Learning-phoneKnobs .Learning-needle_2 { transform-origin: 240px 784px; }
+}
+
+/*
+ * Entrance on a large screen. Until 3.9s it is Arrival.css: the rider lands and the camera goes in through the door.
+ *   3.9 - 4.8  the rider sits down at a desk
+ *   4.6 - 5.5  takes out the tablet
+ *   5.4 - 5.8  the antenna comes out
+ *   5.6 - 6.3  the knobs turn
+ *   6.1 - 6.5  the screen turns on
+ * One transform animation per element: browsers draw stacked ones unevenly.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900.02px) and (min-aspect-ratio: 1001/1000) {
+    .Learning_entering {
+        --skip-until: 6.1s;
+    }
+
+    .Learning_entering .Learning-room {
+        transform-origin: 50% 60%;
+        animation: learning-sit .9s linear 3.9s both;
+    }
+
+    .Learning_entering .Learning-tablet {
+        animation: learning-take-out .9s cubic-bezier(.2, .7, .3, 1) 4.6s both;
+    }
+
+    .Learning_entering .Learning-antenna { animation: learning-antenna .4s ease-out 5.4s both; }
+    .Learning_entering .Learning-needle { animation: learning-tune .6s ease-in-out 5.6s both; }
+    .Learning_entering .Learning-needle_2 { animation-delay: 5.7s; }
+
+    .Learning_entering .Learning-display {
+        animation: scene-turn-on .4s linear 6.1s both;
+    }
+}
+
+/* On a phone only the tablet comes up and turns on. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+    .Learning_entering {
+        overflow: clip;
+    }
+
+    .Learning_entering .Learning-tablet {
+        animation: learning-take-out .8s ease-out .9s both;
+    }
+
+    .Learning_entering .Learning-antenna { animation: learning-antenna .3s ease-out 1.6s both; }
+    .Learning_entering .Learning-needle { animation: learning-tune .5s ease-in-out 1.6s both; }
+
+    .Learning_entering .Learning-display {
+        animation: scene-turn-on .4s linear 1.9s both;
+    }
+}
+
+@keyframes learning-flicker { 0%, 92%, 96%, 100% { opacity: 1; } 94% { opacity: .55; } }
+@keyframes learning-take-out { from { transform: translateY(100vh); } }
+@keyframes learning-antenna { from { transform: scale(.1); } }
+@keyframes learning-tune { from { transform: rotate(-80deg); } 60% { transform: rotate(25deg); } }
+
+/* The view goes down to the chair and settles. */
+@keyframes learning-sit {
+    from { transform: translateY(5%) scale(1.35); animation-timing-function: ease-in-out; }
+    75% { transform: translateY(-1.5%) scale(1.04); animation-timing-function: ease-out; }
+}
