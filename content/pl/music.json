@@ -1,5 +1,23 @@
 [
   {
+    "id": "example-album",
+    "title": "Przykładowy album",
+    "year": 2026,
+    "genre": "Synthwave",
+    "description": "Miejsce na prawdziwy album.",
+    "example": true,
+    "tracks": [
+      {
+        "id": "first",
+        "title": "Pierwszy przykładowy utwór"
+      },
+      {
+        "id": "second",
+        "title": "Drugi przykładowy utwór"
+      }
+    ]
+  },
+  {
     "id": "example-track",
     "title": "Przykładowy utwór",
     "year": 2026,

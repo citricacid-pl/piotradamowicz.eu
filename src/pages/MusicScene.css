@@ -76,15 +76,17 @@
     display: none;
 }
 
-.Music h1 {
+.Music-title {
     position: absolute;
     bottom: calc(630 * var(--u));
     left: calc(112 * var(--u));
     width: calc(356 * var(--u));
     color: #FDDD88;
     font-size: calc(44 * var(--u));
+    font-weight: 700;
     line-height: 1.1;
     text-align: center;
+    text-decoration: none;
 }
 
 .Music-langs,
@@ -126,6 +128,35 @@
     color: #120034;
 }
 
+/* An open album: the way back and the title. */
+.Music-album {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Music-album a {
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #7d6bc9;
+    font-size: 22px;
+    text-decoration: none;
+}
+
+.Music-album a:hover {
+    border-color: #FDDD88;
+}
+
+.Music-album h1 {
+    font-size: clamp(20px, 24 * var(--u), 30px);
+    line-height: 1.15;
+}
+
 /* The list scrolls, and the player stays below it. */
 .Music-page {
     position: absolute;
@@ -152,7 +183,8 @@
     scrollbar-color: #7d6bc9 transparent;
 }
 
-.Music-tracks button {
+.Music-item {
+    box-sizing: border-box;
     width: 100%;
     min-height: 68px;
     display: flex;
@@ -164,23 +196,37 @@
     color: #ecf7fd;
     font: 400 16px/1.3 'Chakra Petch', 'Trebuchet MS', sans-serif;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
 }
 
-.Music-tracks button:hover,
-.Music-tracks button[aria-expanded=true] {
+.Music-item:hover,
+.Music-item[aria-expanded=true] {
     border-color: #FDDD88;
     background: #4a0a66;
 }
 
-.Music-tracks button > span:last-child {
+.Music-item_album::after {
+    content: '→' / '';
+    margin-left: auto;
+    font-size: 22px;
+}
+
+/* More covers under the first one. */
+.Music-item_album .Music-cover {
+    margin-right: 6px;
+    box-shadow: 4px 4px 0 -1px #1d0647, 4px 4px 0 #7d6bc9, 8px 8px 0 -1px #1d0647, 8px 8px 0 #7d6bc9;
+    background: #2a0a5c;
+}
+
+.Music-label {
     min-width: 0;
     display: grid;
     gap: 2px;
     color: #c0d8fc;
 }
 
-.Music-tracks strong {
+.Music-label strong {
     color: #ecf7fd;
     font-size: clamp(18px, 20 * var(--u), 24px);
     line-height: 1.2;
@@ -197,6 +243,18 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.Music-about {
+    flex: none;
+    max-height: 35%;
+    overflow-y: auto;
+    display: grid;
+    gap: 8px;
+    padding-right: calc(34 * var(--u));
+    color: #c0d8fc;
+    font-size: 16px;
+    line-height: 1.35;
 }
 
 .Music-hint {
@@ -220,7 +278,7 @@
     scrollbar-color: #7d6bc9 transparent;
 }
 
-.Music-details > a {
+.Music-service {
     justify-self: start;
     padding-block: 9px;
     font-weight: 600;
@@ -340,7 +398,7 @@
         background: #120034;
     }
 
-    .Music h1 {
+    .Music-title {
         position: static;
         width: auto;
         font-size: 34px;
@@ -373,6 +431,7 @@
     }
 
     .Music-tracks,
+    .Music-about,
     .Music-details:not([hidden]) {
         flex: none;
         min-height: 0;
@@ -401,7 +460,7 @@
 
     .Music-arm { transform-origin: -104px 252px; }
 
-    .Music-tracks button[aria-expanded=true] svg { animation: music-spin 3s linear infinite; }
+    .Music-item[aria-expanded=true] svg { animation: music-spin 3s linear infinite; }
 }
 
 /*

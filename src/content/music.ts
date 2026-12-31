@@ -9,7 +9,7 @@ export type Track = {
   title: string;
   year: number;
   genre: string;
-  description: string;
+  description?: string;
   cover?: string;
   /** SoundCloud or Bandcamp page. */
   url?: string;
@@ -18,9 +18,23 @@ export type Track = {
   example?: boolean;
 };
 
-const toItems = (lang: Lang, tracks: Track[]) => tracks.map((data) => ({ lang, slug: data.id, data }));
+/** Has its own page. Its tracks take the year, genre and cover from it, unless they have their own. */
+export type Album = Omit<Track, 'player'> & {
+  tracks: (Pick<Track, 'id' | 'title'> & Partial<Track>)[];
+};
 
-export const music = createCollection<Track>([...toItems('en', en), ...toItems('pl', pl)]);
+const toItems = (lang: Lang, items: (Track | Album)[]) => items.map((data) => ({ lang, slug: data.id, data }));
+
+/** Albums and single tracks, in the order of the file. */
+export const music = createCollection<Track | Album>([...toItems('en', en), ...toItems('pl', pl)]);
+
+export const isAlbum = (item: Track | Album): item is Album => 'tracks' in item;
+
+export const albumSlugs = music.slugs.filter((slug) => isAlbum(music.find('en', slug).data));
+
+export const albumTracks = ({ tracks, year, genre, cover, example }: Album): Track[] => (
+  tracks.map((track) => ({ year, genre, cover, example, ...track }))
+);
 
 const isSoundCloud = (url: string) => /(^|\.)soundcloud\.com$/.test(new URL(url).hostname);
 
