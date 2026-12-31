@@ -1,6 +1,5 @@
-import { useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import Notes from '../components/Notes';
-import PageSection from '../components/PageSection';
 import { learning } from '../content/learning';
 import { Head } from '../head';
 import { useLang, useMessages } from '../i18n';
@@ -19,7 +18,7 @@ export const Component = () => {
   const lang = useLang();
   const t = useMessages();
   return (
-    <PageSection title={data.title} lang={entryLang}>
+    <article className="Learning-entry">
       <Head
         title={`${data.title} - ${t.siteTitle}`}
         description={data.description}
@@ -27,9 +26,11 @@ export const Component = () => {
         path={sectionPath(lang, 'learning', slug)}
         langs={langs}
       />
+      <h1 lang={entryLang}>{data.title}</h1>
+      <p lang={entryLang}>{[data.date, ...(data.tags ?? [])].join(' / ')}</p>
       <Notes lang={entryLang} example={data.example} />
-      <p>{[data.date, ...(data.tags ?? [])].join(' / ')}</p>
       <div lang={entryLang} dangerouslySetInnerHTML={{ __html: html }} />
-    </PageSection>
+      <Link className="Learning-button" to={sectionPath(lang, 'learning')}>{t.allEntries}</Link>
+    </article>
   );
 };

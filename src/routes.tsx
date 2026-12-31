@@ -11,9 +11,18 @@ function langRoutes(lang: Lang): RouteObject {
     children: [
       { index: true, element: <Home lang={lang} /> },
       {
+        path: slugs.learning,
+        lazy: () => import('./pages/LearningScene'),
+        // The prerendered page links the styles of this file, so that it never shows without them.
+        handle: { styles: 'src/pages/LearningScene.tsx' },
+        children: [
+          { index: true, lazy: () => import('./pages/Learning') },
+          { path: ':slug', lazy: () => import('./pages/LearningEntry') },
+        ],
+      },
+      {
         path: slugs.projects,
         lazy: () => import('./pages/ProjectsScene'),
-        // The prerendered page links the styles of this file, so that it never shows without them.
         handle: { styles: 'src/pages/ProjectsScene.tsx' },
         children: [
           { index: true, lazy: () => import('./pages/Projects') },
@@ -28,8 +37,6 @@ function langRoutes(lang: Lang): RouteObject {
       {
         element: <SectionLayout />,
         children: [
-          { path: slugs.learning, lazy: () => import('./pages/Learning') },
-          { path: `${slugs.learning}/:slug`, lazy: () => import('./pages/LearningEntry') },
           { path: slugs.music, lazy: () => import('./pages/Music') },
         ],
       },

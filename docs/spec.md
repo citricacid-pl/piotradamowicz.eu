@@ -119,7 +119,7 @@ Every section has its own entrance scene and its own "screen" on which the visit
 
 ### Learning
 
-**Scene:** the motorcycle lands by a school, the hero goes inside, sits down at a desk and takes out a tablet with an analogue look: knobs, an antenna, a flickering screen.
+**Scene:** the motorcycle lands by a school, the hero goes inside, sits down at a desk and takes out a tablet with an analogue look: knobs, an antenna, a flickering screen. The entrance (about 6.5 s) plays after arriving from another page and can be skipped; on a phone only the tablet comes up and turns on.
 
 **Screen:** monochrome, in shades of green, with halftone graphics. It shows the list of entries; opening an entry loads its details on the same screen. The screen has the menu of sections; choosing an item makes the hero leave the building and fly away.
 
