@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { isRouteErrorResponse, Link, Outlet, ScrollRestoration, useRouteError } from 'react-router';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { isRouteErrorResponse, Link, Outlet, ScrollRestoration, useLocation, useRouteError } from 'react-router';
 import PiotrAdamowiczPicture from '../assets/PiotrAdamowiczPicture.jpg';
 import Perspective from '../components/design/Perspective';
 import GlobalStyles from '../components/GlobalStyles';
@@ -9,8 +9,9 @@ import PageSection from '../components/PageSection';
 import Sun from '../components/Sun';
 import WindowWatcher from '../components/utils/WindowWatcher';
 import { useLang, useMessages } from '../i18n';
-import { homePath } from '../paths';
-import { useVisitStart } from '../scenes/home/visit';
+import { homePath, sectionFromPath } from '../paths';
+import { arrive, useFlight } from '../scenes/stage/flight';
+import Stage from '../scenes/stage/Stage';
 
 const Layout = ({ children }: { children: ReactNode }) => {
   const t = useMessages();
@@ -37,9 +38,16 @@ const Layout = ({ children }: { children: ReactNode }) => {
 };
 
 export const RootPage = () => {
-  useVisitStart();
+  const { pathname } = useLocation();
+  const flight = useFlight();
+
+  useLayoutEffect(() => {
+    arrive(pathname);
+  }, [pathname]);
+
   return (
     <>
+      {(flight.phase !== 'idle' || !sectionFromPath(pathname)) && <Stage flight={flight} />}
       <Outlet />
       <ScrollRestoration />
     </>

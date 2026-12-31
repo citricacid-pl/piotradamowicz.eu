@@ -30,6 +30,9 @@ export const createRoutes = (): RouteObject[] => [
   {
     path: '/',
     element: <RootPage />,
+    // The flight middleware makes the router treat this route as one with data. Without an entry in
+    // the prerendered data it would show the fallback instead of hydrating the page.
+    loader: () => null,
     errorElement: <ErrorPage />,
     // Shown only by the dev server, while the first page loads; the build has prerendered HTML.
     hydrateFallbackElement: <></>,

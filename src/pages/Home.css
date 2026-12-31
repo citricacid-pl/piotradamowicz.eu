@@ -1,19 +1,14 @@
 /*
- * Home page scene, after the boards "Scena-1a-Wlot", "Scena-1b-HUD" and "Telefon-HUD".
- * The plain rules describe the final state, the HUD. The intro is added on top of it:
- * without animations, or when coming back from a section, the HUD is there at once.
- *
- * --k: one unit of the landscape, which covers the window
- * --u: one unit of the 1440 by 810 cockpit, which fits in the window
+ * HUD of the home page, after the boards "Scena-1b-HUD" and "Telefon-HUD". The scene behind it is Stage.css.
+ * The plain rules describe the final state. The intro and the flights are added on top of it,
+ * so without animations the HUD is there at once.
  */
 .Home {
-    --k: max(100vw / 1440, 100vh / 810);
     --u: min(100vw / 1440, 100vh / 810);
-    --horizon: 64.2vh;
     position: relative;
+    z-index: 11;
     height: 100vh;
     overflow: hidden;
-    background: #120034;
     color: #ecf7fd;
     font-family: 'Chakra Petch', 'Trebuchet MS', sans-serif;
 }
@@ -29,20 +24,6 @@
     outline-offset: 3px;
 }
 
-.Home-camera {
-    position: absolute;
-    top: calc(var(--horizon) - 520 * var(--k));
-    left: calc(50% - 720 * var(--k));
-    transform: scale(1.12);
-}
-
-.Home-camera,
-.Home-drift {
-    transform-origin: 50% 57.8%;
-}
-
-.Home-introLogo,
-.Home-rider,
 .Home-skip {
     display: none;
 }
@@ -175,33 +156,16 @@
     background: #FDDD88;
 }
 
-/* Phones and upright tablets: no cockpit, the rider flies above a panel with the menu. */
+/* Phones and upright tablets: no cockpit, a panel with the menu below the rider. */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
     .Home {
-        --k: max(.73px, 100svh / 1156);
-        --horizon: calc(452 * var(--k));
         height: auto;
         min-height: 100svh;
         display: flex;
     }
 
-    .Home-camera {
-        transform: none;
-    }
-
     .Home-cockpit {
         display: none;
-    }
-
-    .Home-rider {
-        --sway: calc(30 * var(--k));
-        --tilt: 6deg;
-        display: block;
-        position: absolute;
-        top: calc(241 * var(--k));
-        left: calc(50% - 123 * var(--k));
-        width: calc(246 * var(--k));
-        height: calc(253 * var(--k));
     }
 
     .Home-hud {
@@ -267,18 +231,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .Home-drift {
-        animation: home-drift 14s var(--hud-at, 0s) infinite;
-        will-change: transform;
-    }
-
-    /* At --hud-at the rider passes the middle, so the camera zooms in on the centre of the screen. */
-    .Home-riderSway {
-        height: 100%;
-        transform-origin: 50% 90%;
-        animation: home-sway 14s ease-in-out calc(var(--hud-at, 0s) - 10.5s) infinite;
-    }
-
     .Home_intro .Home-skip {
         position: absolute;
         right: 40px;
@@ -298,64 +250,28 @@
     .Home_intro .Home-skip:hover {
         color: #FDDD88;
     }
-
-    .Home_intro .Home-riderFly {
-        height: 100%;
-        animation: home-fly-in 2.6s cubic-bezier(.2, .7, .2, 1) both;
-    }
 }
 
-/* Intro on a large screen: fly in, then zoom in on the fairing until it becomes the HUD. */
 @media (prefers-reduced-motion: no-preference) and (min-width: 900.02px) and (min-aspect-ratio: 1001/1000) {
-    .Home_intro {
-        --hud-at: 5.2s;
-    }
-
-    .Home_intro .Home-camera {
-        animation: home-camera 1.3s ease-in 4.6s both;
-    }
-
-    .Home_intro .Home-introLogo {
-        position: absolute;
-        top: calc(48 * var(--u));
-        left: 0;
-        right: 0;
-        display: grid;
-        justify-content: center;
-        font-size: calc(84 * var(--u));
-        animation: home-leave .6s 4.6s both;
-    }
-
-    .Home_intro .Home-introLogo .LogoText {
-        align-items: center;
-    }
-
-    .Home_intro .Home-rider {
-        --sway: calc(80 * var(--u));
-        --tilt: 7deg;
-        position: absolute;
-        top: calc(var(--horizon) - 202 * var(--u));
-        left: calc(50% - 232 * var(--u));
-        display: block;
-        width: calc(464 * var(--u));
-        height: calc(476 * var(--u));
-        /* The glass of the fairing. */
-        transform-origin: 50% 30%;
-        animation: home-rider-zoom 1.3s ease-in 4.6s both;
+    .Home-hud {
+        transform-origin: 50% 40%;
     }
 
     .Home_intro .Home-hud {
-        transform-origin: 50% 40%;
         animation: home-hud-in .7s ease-out 5.2s both;
+    }
+
+    .Home_arriving .Home-hud {
+        animation: home-hud-in .7s ease-out .5s both;
+    }
+
+    .Home_leaving .Home-hud {
+        animation: home-hud-out .6s ease-in both;
     }
 }
 
-/* Simplified intro on a phone: the menu slides in while the rider is still arriving. */
+/* On a phone only the panel moves. */
 @media (prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
-    .Home-drift {
-        animation: none;
-    }
-
     .Home_intro .Home-skip {
         right: 20px;
         bottom: 20px;
@@ -365,36 +281,26 @@
     .Home_intro :is(.Home-welcome, .Home-menu) {
         animation: home-panel-in .7s ease-out 1.6s both;
     }
-}
 
-@keyframes home-fly-in {
-    from { transform: translateY(130%) scale(1.7); }
-}
+    .Home_arriving :is(.Home-welcome, .Home-menu) {
+        animation: home-panel-in .6s ease-out both;
+    }
 
-@keyframes home-sway {
-    0%, 100% { transform: translateX(calc(-1 * var(--sway))) rotate(calc(-1 * var(--tilt))); }
-    50% { transform: translateX(var(--sway)) rotate(var(--tilt)); }
-}
+    .Home_leaving :is(.Home-welcome, .Home-menu) {
+        animation: home-panel-out .4s ease-in both;
+    }
 
-@keyframes home-drift {
-    0% { transform: none; animation-timing-function: ease-out; }
-    25% { transform: translateX(12px) rotate(1.4deg); animation-timing-function: ease-in-out; }
-    75% { transform: translateX(-12px) rotate(-1.4deg); animation-timing-function: ease-in; }
-    100% { transform: none; }
-}
-
-@keyframes home-camera {
-    from { transform: none; }
-}
-
-@keyframes home-rider-zoom {
-    45% { opacity: 1; }
-    99% { visibility: visible; }
-    100% { transform: scale(6); opacity: 0; visibility: hidden; }
+    .Home_leaving :is(.Home-logo, .Home-langs) {
+        animation: home-leave .4s both;
+    }
 }
 
 @keyframes home-hud-in {
     from { transform: scale(.4); opacity: 0; visibility: hidden; }
+}
+
+@keyframes home-hud-out {
+    to { transform: scale(.4); opacity: 0; visibility: hidden; }
 }
 
 @keyframes home-leave {
@@ -403,4 +309,8 @@
 
 @keyframes home-panel-in {
     from { transform: translateY(100%); visibility: hidden; }
+}
+
+@keyframes home-panel-out {
+    to { transform: translateY(100%); visibility: hidden; }
 }
