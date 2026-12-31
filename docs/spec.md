@@ -135,7 +135,7 @@ Każdy dział ma własną scenę wejścia i własny „ekran”, na którym uży
 
 ### Projekty
 
-**Scena:** plac budowy, treści na ekranie zamontowanym na dźwigu. Bohater ląduje na platformie i wsiada do kabiny dźwigu. Za pomocą drążków uruchamia wyciąg dźwigu i ekran wyłania się z za częściowo zbudowanego budynku. Dźwig obraca się na tyle żeby ekran wyszedł na pierwszy plan. Włącza się i wyświetla treści. W tle widać miasto w stylu Blade Runner z migającymi afiszami. Animację wejścia (ok. 7,5 s) widać po przylocie z innej strony i można ją pominąć; na telefonie podjeżdża tylko panel z treścią.
+**Scena:** plac budowy, treści na ekranie zamontowanym na dźwigu. Bohater ląduje na platformie i wsiada do kabiny dźwigu. Za pomocą drążków uruchamia dźwig, a wózek z ekranem wjeżdża po ramieniu z prawej strony, spoza kadru. Ekran lekko się kołysze, zatrzymuje, włącza się i wyświetla treści. W tle widać miasto w stylu Blade Runner z migającymi afiszami. Animację wejścia (ok. 7,5 s) widać po przylocie z innej strony i można ją pominąć; na telefonie podjeżdża tylko panel z treścią.
 
 **Treść:** katalog jak w sklepie. Filtry: open source, gry, strony, produkty dla klientów. Karta projektu: zrzut ekranu, tytuł, krótki opis, przycisk „detale”. Szczegóły: dłuższy opis, użyte technologie, linki. **Decyzja:** kategorie działają jak w Learning: projekt podaje jedną lub kilka we frontmatterze, a lista filtrów tworzy się z nich w buildzie. Gra Arti trafia do katalogu z linkiem do `/arti`. W katalogu jest też ta strona, z informacją, że najlepszy efekt daje na większym ekranie. Projekty klientów objęte poufnością są na razie pokazywane bez nazwy klienta i zrzutów ekranu, z samą branżą i technologiami.
 

@@ -43,9 +43,9 @@ export const Component = () => {
         <div className="Projects-backdrop" aria-hidden="true">
           <div className="Projects-city"><City /></div>
           <div className="Projects-building"><Building /></div>
-          <div className="Projects-crane"><Crane /><Trolley /></div>
+          <div className="Projects-crane"><Crane /></div>
+          <div className="Projects-trolley"><Trolley /></div>
           <PhoneTrolley />
-          {entering && <div className="Projects-longRope" />}
         </div>
 
         <div className="Projects-rig">
