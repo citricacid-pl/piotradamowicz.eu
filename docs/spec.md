@@ -100,6 +100,8 @@ Każde przejście do działu to ta sama sekwencja odlotu, a dopiero na końcu an
 
 Ta sama logika działa między działami: wybór opcji w menu działu powoduje, że bohater wychodzi z budynku i odlatuje, a potem ładuje się scena kolejnego działu.
 
+- Do Learning i Projektów motor odlatuje w lewo, do Muzyki i Kontaktu w prawo. Z tej samej strony wraca do HUD.
+- Zmiana języka oraz przejście między listą a wpisem w tym samym dziale odbywają się bez lotu.
 - **Decyzja:** gdy dane ładują się dłużej niż animacja, motor leci w pętli lotu. Po załadowaniu 100% nagle przyspiesza i odlatuje, jakby włączył się dopalacz, a potem startuje animacja wejścia do działu.
 - **Decyzja:** powrót do strony głównej: animacja w odwrotnej kolejności, zakończona zbliżeniem na owiewkę z HUD.
 - **Decyzja:** przycisk Wstecz w przeglądarce cofa na stronę główną tą samą odwrotną animacją, a między działami uruchamia zwykłe przejście.

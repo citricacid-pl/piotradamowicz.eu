@@ -1,0 +1,269 @@
+/*
+ * Landscape and rider, after the boards "Scena-1a-Wlot" and "Telefon-HUD".
+ * The plain rules describe the background of the HUD. The phases of a flight are explained in flight.ts;
+ * each phase lasts as long as its finite animations, so there are no times to keep in step with the code.
+ *
+ * --k: one unit of the landscape, which covers the window
+ * --u: one unit of the 1440 by 810 cockpit, which fits in the window
+ */
+
+/* Strength of the swaying. Zero keeps the rider in the middle, where the camera zooms. */
+@property --swing {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+}
+
+.Stage {
+    --k: max(100vw / 1440, 100vh / 810);
+    --u: min(100vw / 1440, 100vh / 810);
+    --horizon: 64.2vh;
+    --sway: calc(80 * var(--u));
+    --tilt: 7deg;
+    --turn: -1;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    background: #120034;
+}
+
+.Stage_right {
+    --turn: 1;
+}
+
+.Stage-camera {
+    position: absolute;
+    top: calc(var(--horizon) - 520 * var(--k));
+    left: calc(50% - 720 * var(--k));
+    transform: scale(1.12);
+}
+
+.Stage-camera,
+.Stage-drift {
+    transform-origin: 50% 57.8%;
+}
+
+.Stage-introLogo {
+    display: none;
+}
+
+/* Hidden, not removed: its swaying has to keep step with the ground. */
+.Stage-rider {
+    position: absolute;
+    top: calc(var(--horizon) - 202 * var(--u));
+    left: calc(50% - 232 * var(--u));
+    width: calc(464 * var(--u));
+    height: calc(476 * var(--u));
+    /* The glass of the fairing. */
+    transform-origin: 50% 30%;
+    visibility: hidden;
+}
+
+.Stage-riderFly,
+.Stage-riderSway {
+    position: relative;
+    height: 100%;
+}
+
+.Stage-flame {
+    position: absolute;
+    top: 78.8%;
+    left: 50%;
+    width: 36%;
+    aspect-ratio: 1;
+    margin: -18% 0 0 -18%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fffbe9 0, #FDDD88 25%, #ED277E 55%, rgba(237, 39, 126, 0) 100%);
+    opacity: 0;
+}
+
+.Stage_flying .Stage-camera {
+    /* Enough to keep the edges of the drifting landscape out of sight. */
+    transform: scale(1.05);
+}
+
+.Stage_flying .Stage-rider {
+    visibility: visible;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+    .Stage {
+        --k: max(.73px, 100svh / 1156);
+        --horizon: calc(452 * var(--k));
+        --sway: calc(30 * var(--k));
+        --tilt: 6deg;
+    }
+
+    .Stage .Stage-camera {
+        transform: none;
+    }
+
+    .Stage-rider {
+        top: calc(241 * var(--k));
+        left: calc(50% - 123 * var(--k));
+        width: calc(246 * var(--k));
+        height: calc(253 * var(--k));
+        visibility: visible;
+    }
+}
+
+/* Endless motion and the parts of flights that are the same on every screen. */
+@media (prefers-reduced-motion: no-preference) {
+    /* At --hud-at the rider passes the middle, just when the intro zooms in. */
+    .Stage-riderSway {
+        transform-origin: 50% 90%;
+        animation: stage-sway 14s ease-in-out calc(var(--hud-at, 0s) - 10.5s) infinite;
+    }
+
+    .Stage_intro .Stage-riderFly {
+        animation: stage-fly-in 2.6s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    /* From one section to another the view scrolls down: the stage comes from below and leaves at the top. */
+    .Stage_cover.Stage_from-section {
+        animation: stage-from-below .8s ease-in-out both;
+    }
+
+    .Stage_cover.Stage_from-section .Stage-riderFly {
+        animation: stage-fly-in 1.2s cubic-bezier(.2, .7, .2, 1) .2s both;
+    }
+
+    /* The way home is the departure played backwards. */
+    .Stage_cover.Stage_from-section.Stage_to-home {
+        animation-name: stage-from-above;
+    }
+
+    .Stage_cover.Stage_from-section.Stage_to-home .Stage-riderFly {
+        animation: stage-return 1.1s ease-out .3s both;
+    }
+
+    .Stage_depart.Stage_to-section {
+        animation: stage-to-top .8s ease-in-out .6s both;
+    }
+
+    .Stage_depart.Stage_to-section .Stage-riderFly {
+        animation: stage-turn-away 1s ease-in both;
+    }
+
+    .Stage_depart.Stage_to-section.Stage_boost .Stage-riderFly {
+        animation: stage-boost .9s both;
+    }
+
+    .Stage_depart.Stage_to-section.Stage_boost .Stage-flame {
+        animation: stage-flame .9s both;
+    }
+}
+
+/* Large screens: the camera zooms between the rider and his HUD. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900.02px) and (min-aspect-ratio: 1001/1000) {
+    .Stage_first {
+        --hud-at: 5.2s;
+    }
+
+    .Stage-drift {
+        animation: stage-drift 14s var(--hud-at, 0s) infinite;
+        will-change: transform;
+    }
+
+    .Stage_intro .Stage-camera {
+        animation: stage-camera-in 1.3s ease-in 4.6s both;
+    }
+
+    .Stage_intro .Stage-introLogo {
+        position: absolute;
+        top: calc(48 * var(--u));
+        left: 0;
+        right: 0;
+        display: grid;
+        justify-content: center;
+        color: #ecf7fd;
+        font-size: calc(84 * var(--u));
+        animation: stage-leave .6s 4.6s both;
+    }
+
+    .Stage_intro .Stage-introLogo .LogoText {
+        align-items: center;
+    }
+
+    .Stage_intro .Stage-rider {
+        visibility: visible;
+        animation: stage-zoom-in 1.3s ease-in 4.6s both;
+    }
+
+    .Stage_cover.Stage_from-home .Stage-camera {
+        animation: stage-camera-out 1s ease-out both;
+    }
+
+    .Stage_cover.Stage_from-home .Stage-rider {
+        animation: stage-zoom-out 1s ease-out both, stage-swing-start 1s ease-in-out both;
+    }
+
+    .Stage_depart.Stage_to-home .Stage-camera {
+        animation: stage-camera-in-flight 1.2s ease-in both;
+    }
+
+    .Stage_depart.Stage_to-home .Stage-rider {
+        animation: stage-zoom-in 1.2s ease-in both, stage-swing-stop .5s ease-in-out both;
+    }
+}
+
+@keyframes stage-sway {
+    0%, 100% { transform: translateX(calc(-1 * var(--sway) * var(--swing))) rotate(calc(-1 * var(--tilt) * var(--swing))); }
+    50% { transform: translateX(calc(var(--sway) * var(--swing))) rotate(calc(var(--tilt) * var(--swing))); }
+}
+
+@keyframes stage-drift {
+    0% { transform: none; animation-timing-function: ease-out; }
+    25% { transform: translateX(12px) rotate(1.4deg); animation-timing-function: ease-in-out; }
+    75% { transform: translateX(-12px) rotate(-1.4deg); animation-timing-function: ease-in; }
+    100% { transform: none; }
+}
+
+@keyframes stage-swing-start { from { --swing: 0; } }
+@keyframes stage-swing-stop { to { --swing: 0; } }
+
+@keyframes stage-camera-in { from { transform: none; } }
+@keyframes stage-camera-in-flight { to { transform: scale(1.12); } }
+@keyframes stage-camera-out { from { transform: scale(1.12); } }
+
+@keyframes stage-zoom-in {
+    45% { opacity: 1; }
+    99% { visibility: visible; }
+    100% { transform: scale(6); opacity: 0; visibility: hidden; }
+}
+
+@keyframes stage-zoom-out {
+    from { transform: scale(6); opacity: 0; }
+    55% { opacity: 1; }
+}
+
+@keyframes stage-leave { to { opacity: 0; visibility: hidden; } }
+
+@keyframes stage-fly-in { from { transform: translateY(130%) scale(1.7); } }
+
+@keyframes stage-from-below { from { transform: translateY(100%); } }
+@keyframes stage-from-above { from { transform: translateY(-100%); } }
+@keyframes stage-to-top { to { transform: translateY(-100%); } }
+
+@keyframes stage-turn-away {
+    35% { transform: translateX(calc(var(--turn) * 6vw)) rotate(calc(var(--turn) * 18deg)); }
+    to { transform: translate(calc(var(--turn) * 75vw), -12vh) rotate(calc(var(--turn) * 32deg)) scale(.5); }
+}
+
+@keyframes stage-return {
+    from { transform: translate(calc(var(--turn) * 75vw), -12vh) rotate(calc(var(--turn) * -32deg)) scale(.5); }
+}
+
+/* A short step back, then full speed towards the horizon. */
+@keyframes stage-boost {
+    25% { transform: translateY(5%) scale(1.08); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+    90% { opacity: 1; }
+    to { transform: translate(calc(var(--turn) * 4vw), -18%) scale(.03); opacity: 0; }
+}
+
+@keyframes stage-flame {
+    20% { opacity: 0; transform: scale(.6); }
+    40% { opacity: 1; transform: scale(1.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}

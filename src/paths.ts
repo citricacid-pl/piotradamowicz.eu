@@ -25,10 +25,14 @@ export function langFromPath(pathname: string): Lang {
   return LANGS.find((lang) => lang === first) ?? DEFAULT_LANG;
 }
 
+export function sectionFromPath(pathname: string): Section | undefined {
+  const slugs = SECTION_SLUGS[langFromPath(pathname)];
+  return SECTIONS.find((section) => slugs[section] === pathname.split('/')[2]);
+}
+
 /** The same page in another language. */
 export function translatePath(pathname: string, target: Lang) {
-  const [, , slug, entry] = pathname.split('/');
-  const slugs = SECTION_SLUGS[langFromPath(pathname)];
-  const section = SECTIONS.find((name) => slugs[name] === slug);
+  const entry = pathname.split('/')[3];
+  const section = sectionFromPath(pathname);
   return section ? sectionPath(target, section, entry) : homePath(target);
 }

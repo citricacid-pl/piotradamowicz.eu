@@ -3,8 +3,10 @@ import { createBrowserRouter, matchRoutes } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import App from './App';
 import { createRoutes } from './routes';
+import { flightMiddleware } from './scenes/stage/flight';
 
 const routes = createRoutes();
+routes[0].middleware = [flightMiddleware];
 
 // Hydration needs the code of the current page up front; other pages stay lazy.
 await Promise.all((matchRoutes(routes, window.location) ?? []).map(async ({ route }) => {

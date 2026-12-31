@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import LanguageSwitch from '../components/header/LanguageSwitch';
 import LogoText from '../components/header/LogoText';
@@ -6,23 +6,20 @@ import { Head } from '../head';
 import { MESSAGES, type Lang } from '../i18n';
 import { homePath, SECTIONS, sectionPath } from '../paths';
 import Cockpit from '../scenes/home/Cockpit';
-import Landscape from '../scenes/home/Landscape';
-import Rider from '../scenes/home/Rider';
-import { isIntroDue } from '../scenes/home/visit';
+import { useFlight } from '../scenes/stage/flight';
 import './Home.css';
 
-/** End of the longest intro in Home.css, in milliseconds. */
+/** End of the longest intro in Home.css and Stage.css, in milliseconds. */
 const INTRO_END = 5900;
 
 const Home = ({ lang }: { lang: Lang }) => {
   const t = MESSAGES[lang];
-  const [intro] = useState(isIntroDue);
-  const sceneRef = useRef<HTMLDivElement>(null);
+  const { phase, to, intro } = useFlight();
   const hudRef = useRef<HTMLElement>(null);
 
   // The intro is a CSS timeline, so it needs no JavaScript to reach the HUD. Skipping moves its clock forward.
   const skipIntro = () => {
-    sceneRef.current?.getAnimations({ subtree: true }).forEach((animation) => {
+    document.getAnimations().forEach((animation) => {
       if (Number(animation.currentTime) < INTRO_END) {
         animation.currentTime = INTRO_END;
       }
@@ -30,13 +27,14 @@ const Home = ({ lang }: { lang: Lang }) => {
     hudRef.current?.focus();
   };
 
+  const classes = ['Home'];
+  if (intro) classes.push('Home_intro');
+  if (phase !== 'idle') classes.push(to === 'home' ? 'Home_arriving' : 'Home_leaving');
+
   return (
-    <div className={intro ? 'Home Home_intro' : 'Home'} ref={sceneRef}>
+    <div className={classes.join(' ')}>
       <Head title={`${t.siteTitle} - ${t.bio}`} description={t.sections.home.desc} lang={lang} path={homePath(lang)} />
 
-      <div className="Home-camera"><div className="Home-drift"><Landscape /></div></div>
-      <div className="Home-introLogo" aria-hidden="true"><LogoText /></div>
-      <div className="Home-rider"><div className="Home-riderFly"><div className="Home-riderSway"><Rider /></div></div></div>
       {intro && <button type="button" className="Home-skip" onClick={skipIntro}>{t.skipIntro}</button>}
 
       <main className="Home-hud" ref={hudRef} tabIndex={-1}>
