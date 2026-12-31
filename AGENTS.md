@@ -6,7 +6,7 @@ Personal website of Piotr Adamowicz in a synthwave style. Talk to Piotr in Polis
 
 Read [docs/spec.md](docs/spec.md) before working on the look, scenes, content or routing. Parts marked **Decision** are agreed with Piotr: do not change them without his consent. When Piotr changes a decision, update the spec in the same change as the code.
 
-The spec describes the target site. The code already has the PL/EN routes, prerendering and content loading, and the home page has its target scene with the intro and the HUD. Flights between the home page and the sections work too. Learning, Projects and Contact have their target scenes with entrance animations. Music is still a plain list in the earlier look (`SectionLayout`), without a scene of its own.
+The spec describes the target site. The code already has the PL/EN routes, prerendering and content loading, and the home page has its target scene with the intro and the HUD. Flights between the home page and the sections work too. All sections have their target scenes with entrance animations. Only the error page keeps the earlier look.
 
 ## Scene graphics
 
@@ -39,6 +39,7 @@ Vite, React 19, TypeScript, styled-components, React Router, Vitest.
 - A section's scene is a route of its own, a layout when the section has subpages (examples: `src/pages/ProjectsScene.tsx`, `src/pages/Contact.tsx`). The landing, the camera going in and the skip button are shared: `src/scenes/Arrival.tsx`. The entrance is a timeline in CSS added on top of the final state; `useEntrance` plays it only after a flight and ends it with the last finite animation. An element with `data-entrance` does not hold up flights. The scene's route has `handle.styles`, from which prerendering adds its CSS to the HTML; without it the page flashes unstyled.
 - Project screenshots: `public/screenshots/*.webp`, 720 × 403, with the path in the `screenshot` field.
 - The graphics in `src/scenes` come from the Claude Design boards. Change a drawing on its board first.
+- A track in `music.json` needs a `url`. SoundCloud plays from it; for Bandcamp add `player`, the `src` of the iframe from "Share / Embed" (small player, 120 px high). The player loads only after a click.
 - `virtual:contact` (`vite-plugins/contact.ts`) gives the links of `content/contact.json` with their QR codes, drawn during the build.
 - Every page renders `<Head>` (title, description, canonical, hreflang).
 - Content: `content/<en|pl>/learning/*.md`, `content/<en|pl>/projects/*.md`, `content/<en|pl>/music.json`, and `content/contact.json` shared by both languages. The same file name (in music the same `id`) links the language versions.
