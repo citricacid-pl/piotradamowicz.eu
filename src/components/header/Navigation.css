@@ -24,6 +24,27 @@
     display: inline-block;
 }
 
+.Navigation a {
+    color: inherit;
+    text-decoration: none;
+}
+.Navigation a:hover,
+.Navigation a[aria-current] {
+    color: var(--secondary-color);
+}
+.Navigation-langs {
+    display: inline-flex;
+    gap: 0.5em;
+}
+.Navigation button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
 .Navigation-open,
 .Navigation-links li.Navigation-close {
     display: none;
@@ -46,15 +67,17 @@
     }
 
     .Navigation-links {
-        transform: translateY(-220px);
+        /* Also hides the closed menu from the keyboard. */
+        visibility: hidden;
+        transform: translateY(-110%);
+        transition: transform ease-in-out 1s, visibility 1s;
         width: 100%;
         /*background: white;*/
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
-        max-height: 50vh;
-        margin: 0;
+                margin: 0;
         padding: 0;
         border-bottom: 1px solid white;
         background: var(--primary-color);
@@ -66,6 +89,7 @@
     }
 
     .Navigation-links_opened {
+        visibility: visible;
         transform: translateY(0);
     }
 }

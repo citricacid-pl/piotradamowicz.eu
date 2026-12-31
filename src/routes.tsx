@@ -1,0 +1,36 @@
+import type { RouteObject } from 'react-router';
+import { DEFAULT_LANG, LANGS, type Lang } from './i18n';
+import Home from './pages/Home';
+import { ErrorPage, RootPage } from './pages/Root';
+import { SECTION_SLUGS } from './paths';
+
+function langRoutes(lang: Lang): RouteObject {
+  const slugs = SECTION_SLUGS[lang];
+  return {
+    path: lang,
+    children: [
+      { index: true, element: <Home lang={lang} /> },
+      { path: slugs.learning, lazy: () => import('./pages/Learning') },
+      { path: `${slugs.learning}/:slug`, lazy: () => import('./pages/LearningEntry') },
+      { path: slugs.music, lazy: () => import('./pages/Music') },
+      { path: slugs.projects, lazy: () => import('./pages/Projects') },
+      { path: `${slugs.projects}/:slug`, lazy: () => import('./pages/ProjectDetails') },
+      { path: slugs.contact, lazy: () => import('./pages/Contact') },
+    ],
+  };
+}
+
+// No catch-all route: /arti is a separate game on the same server and must stay outside the router.
+export const createRoutes = (): RouteObject[] => [
+  {
+    path: '/',
+    element: <RootPage />,
+    errorElement: <ErrorPage />,
+    // Shown only by the dev server, while the first page loads; the build has prerendered HTML.
+    hydrateFallbackElement: <></>,
+    children: [
+      { index: true, element: <Home lang={DEFAULT_LANG} /> },
+      ...LANGS.map(langRoutes),
+    ],
+  },
+];

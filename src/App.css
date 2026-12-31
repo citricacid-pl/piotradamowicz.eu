@@ -24,3 +24,11 @@
     top: 56vh;
     /*display: none;*/
 }
+
+.App-subtitle {
+    margin: 0.67em 0;
+    color: var(--primary-color);
+    font-size: 1.67em;
+    font-weight: bold;
+    text-align: center;
+}
