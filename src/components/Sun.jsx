@@ -52,6 +52,9 @@ const Sun = () => {
       transitionTimingFunction: 'ease-out',
       transitionDuration: '0.5s, 0.3s',
       transform: `translate(0, ${positionMax - positionMax * percent / 100}px)`,
+      // Own compositor layer: the large blurred box-shadow is painted once,
+      // and moving or fading the sun does not repaint it (noticeable in Safari).
+      willChange: 'transform, opacity',
     }}>
       <SunCircle />
     </div>
