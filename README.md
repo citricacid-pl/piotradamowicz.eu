@@ -11,6 +11,7 @@ Requires Node.js 22.22+.
 - `npm run preview` – serve the production build locally
 - `npm test` – run tests with Vitest
 - `npm run typecheck` – check types with TypeScript
+- `npm run release:check` – show what is on `development` but not yet released to `master`
 
 ## Deployment
 
