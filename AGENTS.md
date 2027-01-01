@@ -28,6 +28,7 @@ Vite, React 19, TypeScript, styled-components, React Router, Vitest.
 - `npm run dev`: development server, http://localhost:3000
 - `npm run typecheck`: type check (`vite build` does not check types)
 - `npm test -- --run`: run the tests once, without watch mode
+- `npm run check`: the type check, the tests and the build at the same time
 - `npm run build`: production version in the `build` folder (client build, SSR build into `node_modules/.prerender`, then `scripts/prerender.mjs`)
 
 ## Routes and content
@@ -63,7 +64,7 @@ git push -u origin "$release"
 gh pr create --base master
 ```
 
-A merge to `master` deploys the site to production at once: the [workflow](.github/workflows/main.yml) builds it and sends `build` over SFTP (lftp) to OVH. So merge a release only with Piotr's consent. The workflow does not run the tests or the type check, so run them locally first.
+A merge to `master` deploys the site to production at once: the [workflow](.github/workflows/main.yml) builds it and sends `build` over SFTP (lftp) to OVH. So merge a release only with Piotr's consent. The workflow does not run the tests or the type check, so run `npm run check` locally first.
 
 The same server has, in `www/arti`, a separate game by Piotr (piotradamowicz.eu/arti) that is not in this repo:
 
