@@ -5,7 +5,7 @@ categories: [Games]
 screenshot: /screenshots/arti.webp
 links:
   - label: Play Arti
-    url: /arti
+    url: https://piotradamowicz.eu/arti
 ---
 
 Arti is a game that you can play in the browser.

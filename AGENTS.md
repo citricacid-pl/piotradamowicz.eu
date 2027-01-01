@@ -70,7 +70,7 @@ The same server has, in `www/arti`, a separate game by Piotr (piotradamowicz.eu/
 - Do not add `--delete` or any other cleaning of the remote folder to the upload.
 - The build must not contain a folder or file named `arti` (watch out for `public/arti`).
 - `public/.htaccess` (redirects to https without www) works for the game too. Check `/arti` after changing it.
-- No route of the site may take `/arti`. The link to the game is a plain `<a href="/arti">`, not a router `Link`.
+- No route of the site may take `/arti`. The link to the game is a plain `<a>` with the full address, `https://piotradamowicz.eu/arti`, not a router `Link`. Project links with a full address open in a new tab.
 
 ## The repo is public
 
