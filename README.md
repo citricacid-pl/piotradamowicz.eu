@@ -12,6 +12,8 @@ Requires Node.js 22.22+.
 - `npm test` – run tests with Vitest
 - `npm run typecheck` – check types with TypeScript
 - `npm run release:check` – show what is on `development` but not yet released to `master`
+- `npm run check` – type check, tests and build at the same time
+- `npm run cleanup` – delete merged branches locally and on GitHub (`-- --dry-run` only lists them)
 
 ## Visit statistics
 
