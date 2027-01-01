@@ -35,8 +35,8 @@ test('language versions link to each other', async () => {
   expect(head).toContain('hreflang="pl" href="https://piotradamowicz.eu/pl/projekty/"');
 });
 
-test('/arti is a plain link', async () => {
-  expect((await render('/en/projects/arti/')).html).toMatch(/<a [^>]*href="\/arti"/);
+test('the Arti game is a plain link', async () => {
+  expect((await render('/en/projects/arti/')).html).toMatch(/<a [^>]*href="https:\/\/piotradamowicz\.eu\/arti"/);
 });
 
 test('unknown entry is not a page', async () => {

@@ -33,6 +33,14 @@ test('filters come from the categories and stay chosen on the way back from a pr
   expect(cards()).toEqual(['Arti']);
 });
 
+test('project links with a full address open in a new tab', async () => {
+  const router = open('/en/projects/this-website/');
+  expect(await screen.findByRole('link', { name: 'Source code on GitHub' })).toHaveAttribute('target', '_blank');
+
+  router.navigate('/en/projects/arti/');
+  expect(await screen.findByRole('link', { name: 'Play Arti' })).toHaveAttribute('target', '_blank');
+});
+
 test('a visit straight from a link has no entrance', async () => {
   open('/en/projects/');
   await screen.findByRole('button', { name: 'Games' });

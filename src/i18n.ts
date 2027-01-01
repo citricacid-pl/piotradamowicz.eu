@@ -56,7 +56,7 @@ const pl: typeof en = {
   language: 'Język',
   skipIntro: 'Pomiń intro',
   more: 'Więcej',
-  details: 'Detale',
+  details: 'Szczegóły',
   open: 'Otwórz',
   example: 'Treść przykładowa',
   untranslated: 'Ten tekst nie ma jeszcze polskiej wersji, dlatego jest po angielsku.',
