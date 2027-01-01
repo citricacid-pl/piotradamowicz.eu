@@ -13,6 +13,9 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
   return project;
 }
 
+/** Full addresses open in a new tab, paths on this domain in the same one. */
+const isExternal = (url: string) => /^https?:\/\//.test(url);
+
 export const Component = () => {
   const { slug, lang: projectLang, langs, data, html } = useLoaderData<typeof loader>();
   const lang = useLang();
@@ -35,9 +38,17 @@ export const Component = () => {
         <div lang={projectLang} dangerouslySetInnerHTML={{ __html: html }} />
         {data.technologies && <p>{t.technologies}: {data.technologies.join(', ')}</p>}
         <p className="Projects-links">
-          {/* Plain links: they lead outside the router, also to /arti. */}
+          {/* Plain links: they lead outside the router, also to the Arti game. */}
           {data.links?.map(({ label, url }) => (
-            <a key={url} className="Projects-button" href={url} lang={projectLang}>{label}</a>
+            <a
+              key={url}
+              className="Projects-button"
+              href={url}
+              lang={projectLang}
+              {...(isExternal(url) && { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              {label}
+            </a>
           ))}
           <Link className="Projects-back" to={sectionPath(lang, 'projects')}>{t.allProjects}</Link>
         </p>
