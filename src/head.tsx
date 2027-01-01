@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect } from 'react';
+import { countPage } from './analytics';
 import { LANGS, type Lang } from './i18n';
 import { SITE_URL, translatePath } from './paths';
 
@@ -59,6 +60,9 @@ export function Head(head: PageHead) {
   const collect = useContext(HeadCollector);
   collect?.(head);
   const key = JSON.stringify(head);
-  useEffect(() => applyHead(JSON.parse(key)), [key]);
+  useEffect(() => {
+    applyHead(JSON.parse(key));
+    countPage();
+  }, [key]);
   return null;
 }
