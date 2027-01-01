@@ -11,6 +11,11 @@ Requires Node.js 22.22+.
 - `npm run preview` – serve the production build locally
 - `npm test` – run tests with Vitest
 - `npm run typecheck` – check types with TypeScript
+- `npm run release:check` – show what is on `development` but not yet released to `master`
+
+## Visit statistics
+
+Page visits are counted with [GoatCounter](https://www.goatcounter.com) (no cookies, no consent banner). The count endpoint comes from `VITE_GOATCOUNTER_URL` during the build: from `.env.local` locally (see `.env.example`), and from a repository variable of the same name in the deployment. Without it nothing is sent. GoatCounter ignores `localhost`.
 
 ## Deployment
 
