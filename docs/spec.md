@@ -154,6 +154,7 @@ The site is made of heavy animations, so the requirements below, accepted by Pio
 - **Accessibility:** respect for `prefers-reduced-motion` (animations shortened or off), a HUD menu that works from the keyboard, content readable by screen readers despite the styling.
 - **SEO and linking:** every section and entry has its own address, title and description; content available to search engines despite the animated setting.
 - **Language:** a bilingual site, Polish (PL) and English (EN). The language switch is available on the HUD and in the section scenes; each version has its own addresses (e.g. /pl/projekty, /en/projects) and hreflang tags. **Decision:** the default language is English.
+- **Statistics:** page visits are counted with GoatCounter, as in the Arti game: no cookies and no consent banner. Each page opened during a visit counts separately. The count endpoint comes from the build environment (`VITE_GOATCOUNTER_URL`) and is not committed.
 - **Sound:** **Decision:** the scenes have no sound. In the future Piotr will make a track for the home page, but for now nothing is implemented towards that.
 
 ## Open questions

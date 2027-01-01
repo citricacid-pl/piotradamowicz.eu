@@ -19,6 +19,9 @@ jobs:
 
       - name: Build project
         run: npm run build
+        env:
+          # Visit statistics; without this repository variable the site counts nothing.
+          VITE_GOATCOUNTER_URL: ${{ vars.VITE_GOATCOUNTER_URL }}
 
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp

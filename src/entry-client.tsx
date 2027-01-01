@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { createBrowserRouter, matchRoutes } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+import { startAnalytics } from './analytics';
 import App from './App';
 import { createRoutes } from './routes';
 import { flightMiddleware } from './scenes/stage/flight';
@@ -17,6 +18,8 @@ await Promise.all((matchRoutes(routes, window.location) ?? []).map(async ({ rout
 
 const app = <App><RouterProvider router={createBrowserRouter(routes)} /></App>;
 const root = document.getElementById('root')!;
+
+startAnalytics();
 
 // The dev server sends an empty page, the build a prerendered one.
 if (root.firstElementChild) {
