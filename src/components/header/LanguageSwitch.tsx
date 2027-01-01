@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router';
 import { LANGS, useLang, useMessages } from '../../i18n';
+import { saveLang } from '../../language';
 import { translatePath } from '../../paths';
 
 const LanguageSwitch = ({ className, onChange }: { className: string; onChange?: () => void }) => {
@@ -16,7 +17,10 @@ const LanguageSwitch = ({ className, onChange }: { className: string; onChange?:
           hrefLang={target}
           aria-label={target === 'pl' ? 'Polski' : 'English'}
           aria-current={target === lang ? 'true' : undefined}
-          onClick={onChange}
+          onClick={() => {
+            saveLang(target);
+            onChange?.();
+          }}
         >
           {target.toUpperCase()}
         </Link>

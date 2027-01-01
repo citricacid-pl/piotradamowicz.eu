@@ -1,11 +1,13 @@
 // Visit statistics with GoatCounter (https://www.goatcounter.com): no cookies, so no consent banner.
 // The endpoint comes from the build (VITE_GOATCOUNTER_URL, see .env.example). Without it nothing is sent.
 
+import { takeReferrer } from './language';
+
 const COUNT_JS = 'https://gc.zgo.at/count.js';
 
 declare global {
   interface Window {
-    goatcounter?: { count?: (vars?: { referrer?: string }) => void };
+    goatcounter?: { referrer?: string; count?: (vars?: { referrer?: string }) => void };
   }
 }
 
@@ -16,6 +18,11 @@ export function startAnalytics(endpoint: string | undefined = import.meta.env.VI
   firstPage = true;
   if (!endpoint) {
     return;
+  }
+  const referrer = takeReferrer();
+  if (referrer !== undefined) {
+    // The script keeps the settings it finds here.
+    window.goatcounter = { ...window.goatcounter, referrer };
   }
   const script = document.createElement('script');
   script.async = true;
