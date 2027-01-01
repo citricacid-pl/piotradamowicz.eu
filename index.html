@@ -2,6 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // The bare address opens in the remembered language or, on the first visit, in the browser's one.
+      // Inline, so that it runs before the English page shows. Addresses with a language are left alone.
+      // The storage keys are also used in src/language.ts.
+      if (location.pathname === '/') {
+        (function () {
+          var lang;
+          try { lang = localStorage.getItem('lang'); } catch (e) { /* storage is blocked */ }
+          if (lang !== 'en' && lang !== 'pl') {
+            lang = (navigator.languages || [navigator.language])
+              .map(function (tag) { return String(tag).slice(0, 2).toLowerCase(); })
+              .find(function (code) { return code === 'en' || code === 'pl'; }) || 'en';
+            try { localStorage.setItem('lang', lang); } catch (e) { /* storage is blocked */ }
+          }
+          if (lang === 'pl') {
+            // The redirect replaces document.referrer, which the visit statistics need.
+            try { sessionStorage.setItem('referrer', document.referrer); } catch (e) { /* storage is blocked */ }
+            location.replace('/pl/' + location.search + location.hash);
+          }
+        })();
+      }
+    </script>
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />

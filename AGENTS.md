@@ -33,6 +33,7 @@ Vite, React 19, TypeScript, styled-components, React Router, Vitest.
 ## Routes and content
 
 - Section addresses are in `src/paths.ts`, routes in `src/routes.tsx`. Add a new kind of subpage to `getPaths()` in `src/entry-server.tsx` too, otherwise its HTML file will not be made.
+- The address `/` picks the language with the inline script in `index.html`, which shares its storage keys with `src/language.ts`. Add a new language there too.
 - Components also render in Node, so `window` and `document` are available only in effects and event handlers.
 - Flights: `flightMiddleware` in `src/scenes/stage/flight.ts` holds the page change until the scene (`Stage`) covers it, and the data loads in the meantime. A phase lasts as long as its finite animations in `Stage.css` and `Home.css`, so change times only in CSS.
 - The home page intro is a timeline in CSS (`Home.css` and `Stage.css`), and the state without animations is the finished HUD. "Skip" moves the clock of the animations, so after changing times update `INTRO_END` in `Home.tsx` too.
