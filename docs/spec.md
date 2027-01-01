@@ -66,7 +66,7 @@ The combination of Markdown and JSON is the accepted format; the split in the ta
 
 ### Routing
 
-- The address `/` shows the English home page, with `/en/` as its canonical address.
+- The address `/` is prerendered as the English home page, with `/en/` as its canonical address. In the browser it opens in the visitor's language (see Language under Non-functional requirements).
 - Every section has its own address in both languages (e.g. `/en/projects` and `/pl/projekty`), so that it can be linked directly.
 - **Decision:** every route is prerendered to its own `index.html`, in both languages (e.g. `pl/projekty/index.html`). The build puts the content, title and description into the file, and React takes over the page once loaded. No SPA fallback is needed, so `/arti` stays outside the routing of the site.
 - A visit straight to a subpage shows the scene of the section at once.
@@ -154,6 +154,7 @@ The site is made of heavy animations, so the requirements below, accepted by Pio
 - **Accessibility:** respect for `prefers-reduced-motion` (animations shortened or off), a HUD menu that works from the keyboard, content readable by screen readers despite the styling.
 - **SEO and linking:** every section and entry has its own address, title and description; content available to search engines despite the animated setting.
 - **Language:** a bilingual site, Polish (PL) and English (EN). The language switch is available on the HUD and in the section scenes; each version has its own addresses (e.g. /pl/projekty, /en/projects) and hreflang tags. **Decision:** the default language is English.
+- **Choice of language:** on the first visit to `/` the site picks the first of the browser's languages that it has, or English, and remembers it in `localStorage`. The language switch overwrites it with the visitor's choice. Addresses with a language (`/en/...`, `/pl/...`) always open in that language, so that links show what they point to, and do not change the remembered one.
 - **Statistics:** page visits are counted with GoatCounter, as in the Arti game: no cookies and no consent banner. Each page opened during a visit counts separately. The count endpoint comes from the build environment (`VITE_GOATCOUNTER_URL`) and is not committed.
 - **Sound:** **Decision:** the scenes have no sound. In the future Piotr will make a track for the home page, but for now nothing is implemented towards that.
 
